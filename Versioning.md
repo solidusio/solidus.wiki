@@ -1,6 +1,6 @@
 We aim to follow [SemVer](http://semver.org/) as closely as we can.
 
-Traditional spree development involved a lot of overriding behaviour through class_eval and overriding views either through deface or by replacing them. This made upgrading, even through the same `X-Y-stable` branch, quite dangerous and error-prone.
+Traditional spree development involved a lot of overriding behaviour through `class_eval` and overriding views either through deface or by replacing them. This made upgrading, even through the same `X-Y-stable` branch, quite dangerous and error-prone.
 
 Our main goal for the solidus project is to define proper extension points so that fewer breaking changes are introduced, and those that are introduced are easily found.
 
