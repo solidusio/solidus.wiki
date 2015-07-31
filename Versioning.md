@@ -12,7 +12,7 @@ The internal call structure should be maintained so that any overrides to method
 
 ## Minor versions
 
-Minor versions (`x.Y.z`) is for backwards compatible changes to the public API. This is tough to define exactly because our public API could be considered to be all methods on all of our ActiveRecord objects. We will use our best judgement about what methods are being used, but we may introduce incompatible changes in methods we did not expect to be used. Methods we have documented should only have backwards compatible changes.
+Minor versions (`x.Y.z`) is for backwards compatible changes to the public API. This is tough to define exactly because our public API could be considered to be all methods on all of our ActiveRecord objects, which is not feasible to maintain. We will use our best judgement about what methods are being used, but there may still be incompatible changes. Methods we have documented should only have backwards compatible changes.
 
 Any class_eval overrides or deface overrides may not be called any more or be called in a different way. We will use our best judgement to add extension points when we suspect there to be a store with an override.
 
