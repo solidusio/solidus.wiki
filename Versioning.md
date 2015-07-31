@@ -1,4 +1,4 @@
-We aim to follow [SemVer](http://semver.org/) as closely as we can.
+We aim to follow the spirit of [SemVer](http://semver.org/) as closely as we can.
 
 Traditional spree development involved a lot of overriding behaviour through `class_eval` and overriding views either through deface or by replacing them. This made upgrading, even through the same `X-Y-stable` branch, quite dangerous and error-prone.
 
