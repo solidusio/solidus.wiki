@@ -6,7 +6,7 @@ Spree 2.0 was the last version on rails 3. The 2.1 upgrade includes rails 4 and 
 
 # From Spree 2.1 to 2.2
 
-Spree 2.2 made some major changes to the way adjustments
+Spree 2.2 made some major changes to the way adjustments are handled. Taxes and other adjustments are now best handled per-item (line_item/shipment) instead of on the order. This can be a difficult change so we recommend upgrading to Spree 2.2 before upgrading to Solidus.
 
 * [Spree 2.2 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_2_0.html)
 
