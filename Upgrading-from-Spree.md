@@ -1,0 +1,29 @@
+# From Spree 2.0 to 2.1
+
+Spree 2.0 was the last version on rails 3. The 2.1 upgrade includes rails 4 and strong_params, which can require many changes to any custom code. It's recommended to upgrade to Spree 2.1 and then 2.2 before upgrading to solidus.
+
+* [Spree 2.1 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_1_0.html)
+
+# From Spree 2.1 to 2.2
+
+Spree 2.2 made some major changes to the way adjustments
+
+* [Spree 2.2 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_2_0.html)
+
+# From Spree 2.2, 2.3, or 2.4
+
+We intend Spree 2.2, 2.3, and 2.4 to be upgradable directly onto Solidus 1.0. We've improved the migrations and added fixed a few issues which should make it an easier upgrade.
+
+For more details please read
+
+* [Solidus 1.0.0 Release Notes](https://github.com/solidusio/solidus/releases/tag/v1.0.0)
+* [Solidus 1.0.1 Release Notes](https://github.com/solidusio/solidus/releases/tag/v1.0.1) (minor incompatibilities due to ransack security changes)
+* [Spree 2.3 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_3_0.html) (if you are upgrading from 2.2)
+* [Spree 2.3 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_4_0.html) (if you are upgrading from 2.2 or 2.3)
+
+
+# From Spree 3.0
+
+Solidus is a fork of Spree 2.4, and has diverged from Spree 3.0. For 3.0 users looking to upgrade we recommend upgrading to the current Solidus master. Solidus 1.1 should be released soon which will support upgrades from Spree 3.0.
+
+One major difference is that Solidus doesn't include Spree 3.0's change to a bootstrap frontend and backend.
