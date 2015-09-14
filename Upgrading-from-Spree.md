@@ -19,7 +19,7 @@ For more details please read
 * [Solidus 1.0.0 Release Notes](https://github.com/solidusio/solidus/releases/tag/v1.0.0)
 * [Solidus 1.0.1 Release Notes](https://github.com/solidusio/solidus/releases/tag/v1.0.1) (minor incompatibilities due to ransack security changes)
 * [Spree 2.3 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_3_0.html) (if you are upgrading from 2.2)
-* [Spree 2.3 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_4_0.html) (if you are upgrading from 2.2 or 2.3)
+* [Spree 2.4 Release Notes](https://guides.spreecommerce.com/release_notes/spree_2_4_0.html) (if you are upgrading from 2.2 or 2.3)
 
 
 # From Spree 3.0
