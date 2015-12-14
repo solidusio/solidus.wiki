@@ -8,6 +8,6 @@ Spree extensions can't be used directly with solidus, because they will have spr
 2. You need to update all dependencies from spree to solidus in the .gemspec file
 3. Make adjustments to changes between spree 2.4 and and the [current version of solidus](https://github.com/solidusio/solidus/releases)
 
-What kind of changes depends on what the extension extends. This is try and error.
+What kind of changes depends on what the extension extends. The process will involve some trial and error.
 
 Please have a look at https://github.com/solidusio and https://github.com/solidusio-contrib to see if someone has already done the work
