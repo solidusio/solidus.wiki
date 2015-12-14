@@ -10,4 +10,4 @@ Spree extensions can't be used directly with solidus, because they will have spr
 
 What kind of changes depends on what the extension extends. This is try and error.
 
-Please have a look at https://github.com/solidusio and https://github.com/solidusio-contrib if someone already done the work
+Please have a look at https://github.com/solidusio and https://github.com/solidusio-contrib to see if someone has already done the work
