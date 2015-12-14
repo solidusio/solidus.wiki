@@ -1,4 +1,4 @@
-## Can I use the spree_* extension with Solidus
+## Can I use the spree_* extension with Solidus?
 
 Maybe.
 
