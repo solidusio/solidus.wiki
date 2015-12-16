@@ -1,3 +1,4 @@
+
 ## Can I use the spree_* extension with Solidus?
 
 Maybe.
@@ -11,3 +12,8 @@ Spree extensions can't be used directly with solidus, because they will have spr
 What kind of changes depends on what the extension extends. The process will involve some trial and error.
 
 Please have a look at https://github.com/solidusio and https://github.com/solidusio-contrib to see if someone has already done the work.
+
+
+## Why is it called "Solidus"?
+
+Solidus is the name of an [old Roman coin](https://en.wikipedia.org/wiki/Solidus_(coin)) and is also the name for a [forward slash](https://en.wikipedia.org/wiki/Slash_(punctuation)). We also like the the connotation of "solid" being in the name.
