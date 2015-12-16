@@ -13,6 +13,9 @@ What kind of changes depends on what the extension extends. The process will inv
 
 Please have a look at https://github.com/solidusio and https://github.com/solidusio-contrib to see if someone has already done the work.
 
+## How do I upgrade from Spree-x.y
+
+See [[Upgrading from Spree]]
 
 ## Why is it called "Solidus"?
 
