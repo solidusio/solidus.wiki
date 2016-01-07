@@ -1,4 +1,4 @@
-# From Spree 2.0 to 2.1
+# From Spree 2.0 to 2.12
 
 Spree 2.0 was the last version on rails 3. The 2.1 upgrade includes rails 4 and strong_params, which can require many changes to any custom code. It's recommended to upgrade to Spree 2.1 and then 2.2 before upgrading to solidus.
 
