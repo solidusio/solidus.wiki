@@ -20,3 +20,13 @@ See [[Upgrading from Spree]]
 ## Why is it called "Solidus"?
 
 Solidus is the name of an [old Roman coin](https://en.wikipedia.org/wiki/Solidus_(coin)) and is also the name for a [forward slash](https://en.wikipedia.org/wiki/Slash_(punctuation)). We also like the the connotation of "solid" being in the name.
+
+## Why is the namespace `Spree::`
+
+The `Spree::` namespace is a little confusing, but it's well worth keeping as we have good compatibility with most spree 2-4-ish extensions and with existing stores, all of which will be referencing models in the `Spree` namespace.
+
+The namespace is also used for table names, and used for STI (ex. in PaymentMethods, where the class name is stored in the DB).
+
+This also happens in other successful forks, for example Jenkins still has a lot of classes namespaced under Hudson's namespace.
+
+
