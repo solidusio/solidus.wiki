@@ -1,1 +1,15 @@
-Welcome to the solidus wiki!
+## Major/Minor Releases
+
+All releases including patches can be found on the [releases page](https://github.com/solidusio/solidus/releases)
+
+* [v1.2.0](https://github.com/solidusio/solidus/releases/tag/v1.2.0)
+* [v1.1.0](https://github.com/solidusio/solidus/releases/tag/v1.1.0)
+* [v1.0.0](https://github.com/solidusio/solidus/releases/tag/v1.0.0)
+
+## Info
+
+* [[FAQ]]
+* [[Upgrading from Spree]]
+* [[List of Extensions]]
+* [[Versioning Guidelines]]
+* [[Upgrading Admin Navigation to 1.2]]
