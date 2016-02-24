@@ -13,3 +13,4 @@ All releases including patches can be found on the [releases page](https://githu
 * [[List of Extensions]]
 * [[Versioning Guidelines]]
 * [[Upgrading Admin Navigation to 1.2]]
+* [Solidus Community Extensions](https://github.com/solidusio-contrib)
