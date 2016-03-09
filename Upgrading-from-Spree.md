@@ -24,6 +24,6 @@ For more details please read
 
 # From Spree 3.0
 
-Solidus is a fork of Spree 2.4, and has diverged from Spree 3.0. For 3.0 users looking to upgrade we recommend upgrading to the current Solidus 1.1, which includes updated migrations to support data from spree 3.0.
+Solidus is a fork of Spree 2.4, and has diverged from Spree 3.0, making this a little more difficult than other upgrades. For 3.0 users looking to upgrade we recommend upgrading to the current Solidus 1.1, which includes updated migrations to support data from spree 3.0.
 
 One major difference is that Solidus doesn't include Spree 3.0's change to a bootstrap frontend and backend.
