@@ -18,7 +18,7 @@ if ENV['AWS_ACCESS_KEY_ID']
 end
 ```
 
-Using Cloudfront or other CDN.  You can also use the AWS `gem "aws-sdk", "< 2.0"`.  Note that you need to use the version below 2.0 
+Using Cloudfront or other CDN.  If using AWS, the `gem "aws-sdk", "< 2.0"` will help.  Note that you need to use the version below 2.0 
 
 ```
 #config/initializers/aws.rb
