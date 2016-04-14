@@ -29,4 +29,8 @@ The namespace is also used for table names, and used for STI (ex. in PaymentMeth
 
 This also happens in other successful forks, for example Jenkins still has a lot of classes namespaced under Hudson's namespace.
 
+## How do I customize the front-end? 
+
+Typically, people override the partials from Solidus' frontend gem. There's also the possibility of using the Deface gem to do "magic overrides", but it's usually simpler to just override whole files. If you're just starting out, [this video series seems to have helped people](https://www.youtube.com/watch?v=kFalBLRMgdI).
+
 
