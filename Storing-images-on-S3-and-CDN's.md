@@ -46,12 +46,11 @@ attachment_config = {
   },
 
   path:          "/products/:id/:style/:basename.:extension",
-  default_url:   "/products/:id/:style/:basename.:extension",
+  default_url:   "noimage/:style.png",
   default_style: "product",
 }
 
 attachment_config.each do |key, value|
    Spree::Image.attachment_definitions[:attachment][key.to_sym] = value
-  end
 end unless Rails.env.test?
 ```
