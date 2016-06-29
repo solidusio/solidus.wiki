@@ -9,6 +9,7 @@ All releases including patches can be found on the [releases page](https://githu
 ## Info
 
 * [[FAQ]]
+* [[Documentation Resources]]
 * [[Upgrading from Spree]]
 * [[List of Extensions]]
 * [[Versioning Guidelines]]
