@@ -7,3 +7,4 @@ There are a lot of people hanging out on the Slack channel which also features #
 * [Stembolt - `class_eval` and the terrible horrible no good very bad day](https://stembolt.com/blog/class_eval-and-the-terrible-horrible-no-good-very-bad-day/) - How to properly extend Solidus
 * [Solidus Guides](http://ashkamel.com/solidus-guides/) - Various guides on the parts of Solidus for business owners and site administrators.
 * [Stembolt - Customizing the Solidus Admin Styles](https://stembolt.com/blog/customizing-the-solidus-admin-styles/) - A guide to changing the styles of the Solidus admin area.
+* [Code School's Tutorial on Solidus (YouTube Video)](https://www.youtube.com/playlist?list=PLjQo0sojbbxWv_k3FGWpTrCOcqXU_ZhDs)
