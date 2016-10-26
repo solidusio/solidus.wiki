@@ -1,3 +1,10 @@
+## What is the best way to begin learning Solidus?
+Start by learning Ruby and Rails. Once you understand Rails, we suggest reading the core test suite. It will give you a great idea what’s going on. Start with models, work to controller tests, etc. You could also make a few notes yourself on the associations between models so that you understand how products, variants, options, properties, and taxons are related in the code before you start trying to model any real data.
+
+
+## How do I submit an extension to the Solidus Contrib GitHub? 
+
+Generally we add stuff to soludusio-contrib if we can find someone to volunteer to maintain it for whatever release is out, as we collate them all here: http://extensions.solidus.io/. You'll also want to make sure that it has good test coverage so that we know when it breaks.
 
 ## Can I use the spree_* extension with Solidus?
 
