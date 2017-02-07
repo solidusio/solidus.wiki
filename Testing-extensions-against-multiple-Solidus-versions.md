@@ -41,7 +41,9 @@ gem 'pg'
 gem 'mysql2'
 
 gemspec
-``` 
+```
+
+Currently (as of 2017-02-07) we need to specify `rails ~> 4.2.7` to work around [bundler/bundler#5359](https://github.com/bundler/bundler/issues/5359)
 
 ## extensions.solidus.io
 
