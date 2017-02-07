@@ -6,7 +6,7 @@ We usually test our extensions on TravisCI and make use of their build matrix fe
 
 To use the versions of Solidus specified from the TravisCI build matrix, we need to use those environment variables in the `Gemfile`. Here's an example:
 
-```
+``` ruby
 source "https://rubygems.org"
 
 branch = ENV.fetch('SOLIDUS_BRANCH', 'master')
@@ -34,13 +34,13 @@ If you'd like to have an extension added, please bring it up in the `#solidus` S
 
 Rails 5 changed the syntax for making requests in tests from
 
-```
+``` ruby
 get :users, {id: '123'}, { user_id: 1 }
 ```
 
 to
 
-```
+``` ruby
 get :users, params: { id: '123'}, session: { user_id: 1 }
 ```
 
