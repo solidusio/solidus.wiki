@@ -1,3 +1,35 @@
+## TravisCI
+
+We usually test our extensions on TravisCI and make use of their build matrix feature to test across multiple Solidus version (as well as both MySQL and PostgreSQL databases)
+
+## Gemfile
+
+To use the versions of Solidus specified from the TravisCI build matrix, we need to use those environment variables in the `Gemfile`. Here's an example:
+
+```
+source "https://rubygems.org"
+
+branch = ENV.fetch('SOLIDUS_BRANCH', 'master')
+gem "solidus", github: "solidusio/solidus", branch: branch
+
+if branch == 'master' || branch >= "v2.0"
+  gem "rails-controller-testing", group: :test
+else
+  gem "rails", '~> 4.2.7' # workaround for bundler resolution issue
+end
+
+gem 'pg'
+gem 'mysql2'
+
+gemspec
+``` 
+
+## extensions.solidus.io
+
+[extensions.solidus.io](http://extensions.solidus.io) provide an easy to read matrix of the status of various extensions across multiple versions. It's generated from a [simple script](https://github.com/solidusio/extensions.solidus.io).
+
+If you'd like to have an extension added, please bring it up in the `#solidus` Slack.
+
 ## Rails 5 request specs
 
 Rails 5 changed the syntax for making requests in tests from
