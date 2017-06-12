@@ -100,3 +100,19 @@ get :users, params: { id: '123'}, session: { user_id: 1 }
 To allow both of these in a test suite side-by-side we make use of the [rails_test_params_backport](https://github.com/zendesk/rails_test_params_backport) gem.
 
 This can be fixed automatically using the [rails5-spec-converter](https://github.com/tjgrathwell/rails5-spec-converter) gem.
+
+## Bundler issues
+
+This shouldn't be necessary. But every recent version of bundler is completely broken, and fails to resolve dependencies correctly if it is given too complex a problem. See [bundler/bundler#5633](https://github.com/bundler/bundler/issues/5633)
+
+As a horrible hack^W^W workaround, we can specify Rails versions explicitly, which seems to un-confuse bundler enough to finish bundling.
+
+```
+if branch == 'master' || branch >= "v2.3"
+  gem 'rails', '~> 5.1.0' # HACK: broken bundler dependency resolution
+elsif branch >= "v2.0"
+  gem 'rails', '~> 5.0.0' # HACK: broken bundler dependency resolution
+else
+  gem "rails", '~> 4.2.0' # HACK: broken bundler dependency resolution
+end
+```
