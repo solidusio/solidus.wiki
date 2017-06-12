@@ -103,11 +103,11 @@ This can be fixed automatically using the [rails5-spec-converter](https://github
 
 ## Bundler issues
 
-This shouldn't be necessary. But every recent version of bundler is completely broken, and fails to resolve dependencies correctly if it is given too complex a problem. See [bundler/bundler#5633](https://github.com/bundler/bundler/issues/5633)
+This shouldn't be necessary. But every recent version of bundler is completely broken, and fails to resolve dependencies correctly if given too complex a scenario. See [bundler/bundler#5633](https://github.com/bundler/bundler/issues/5633)
 
 As a horrible hack^W^W workaround, we can specify Rails versions explicitly, which seems to un-confuse bundler enough to finish bundling.
 
-```
+``` ruby
 if branch == 'master' || branch >= "v2.3"
   gem 'rails', '~> 5.1.0' # HACK: broken bundler dependency resolution
 elsif branch >= "v2.0"
