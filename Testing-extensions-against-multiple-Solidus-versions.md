@@ -45,6 +45,32 @@ gemspec
 
 Currently (as of 2017-02-07) we need to specify `rails ~> 4.2.7` to work around [bundler/bundler#5359](https://github.com/bundler/bundler/issues/5359)
 
+## Migrations
+
+Rails 5.0 deprecates inheriting directly from `ActiveRecord::Migration`. Doing so is an error under Rails 5.1. To be able to support both Rails 5.1 and Rails 4.2 from the same extension, we use a helper from `solidus_support`.
+
+1. Add a dependency on `solidus_support` from the `.gemspec`
+
+``` ruby
+s.add_dependency 'solidus_core', ['>= 1.1', '< 3']
+s.add_dependency 'solidus_support'
+```
+
+2. Require `solidus_support` from the gem's top-level .rb file
+
+``` ruby
+require 'solidus_core'
+require 'solidus_support'
+```
+
+3. Replace all occurrences of ActiveRecord::Migration
+
+``` ruby
+class MyAwesomeMigration < SolidusSupport::Migration[4.2]
+  # ...
+end
+```
+
 ## extensions.solidus.io
 
 [extensions.solidus.io](http://extensions.solidus.io) provide an easy to read matrix of the status of various extensions across multiple versions. It's generated from a [simple script](https://github.com/solidusio/extensions.solidus.io).
