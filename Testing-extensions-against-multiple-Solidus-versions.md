@@ -71,6 +71,12 @@ class MyAwesomeMigration < SolidusSupport::Migration[4.2]
 end
 ```
 
+This can be done automatically with
+
+``` bash
+sed -i 's/ActiveRecord::Migration/SolidusSupport::Migration[4.2]/' db/migrate/*.rb
+```
+
 ## extensions.solidus.io
 
 [extensions.solidus.io](http://extensions.solidus.io) provide an easy to read matrix of the status of various extensions across multiple versions. It's generated from a [simple script](https://github.com/solidusio/extensions.solidus.io).
