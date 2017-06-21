@@ -4,13 +4,13 @@ Solidus stores images using paperclip. You can configure paperclip to store imag
 # config/initializers/paperclip.rb
 if ENV['AWS_ACCESS_KEY_ID']
   Paperclip::Attachment.default_options.merge!(
-    :storage => :fog,
-    :fog_credentials => {
-      :provider => "AWS",
-      :aws_access_key_id => ENV['AWS_ACCESS_KEY_ID'],
-      :aws_secret_access_key => ENV['AWS_SECRET_ACCESS_KEY']
+    storage: :fog,
+    fog_credentials: {
+      provider: 'AWS',
+      aws_access_key_id: Rails.application.secrets.aws_access_key_id,
+      aws_secret_access_key: Rails.application.secrets.aws_secret_access_key
     },
-    :fog_directory => ENV["S3_BUCKET_NAME"]
+    fog_directory: Rails.application.secrets.s3_bucket_name
   )
 
   Spree::Image.attachment_definitions[:attachment].delete(:url)
@@ -25,29 +25,29 @@ Using Cloudfront or other CDN.  If using AWS, the `gem "aws-sdk", "< 2.0"` will 
 attachment_config = {
 
   s3_credentials: {
-    access_key_id:     ENV['AWS_ACCESS_KEY_ID'],
-    secret_access_key: ENV['AWS_SECRET_ACCESS_KEY'],
-    bucket:            ENV['S3_BUCKET_NAME']
+    access_key_id:     Rails.application.secrets.aws_access_key_id,
+    secret_access_key: Rails.application.secrets.aws_secret_access_key,
+    bucket:            Rails.application.secrets.s3_bucket_name
   },
 
   storage:        :s3,
-  s3_headers:     { "Cache-Control" => "max-age=31557600" },
-  s3_protocol:    "https",
-  s3_region:      ENV['AWS_REGION'],
+  s3_headers:     { 'Cache-Control' => 'max-age=31557600' },
+  s3_protocol:    'https',
+  s3_region:      Rails.application.secrets.s3_region,
   url:            ':s3_alias_url',
-  s3_host_alias:  ENV['CDN_HOST'],
-  bucket:         ENV['S3_BUCKET_NAME'],
+  s3_host_alias:  Rails.application.secrets.cdn_host,
+  bucket:         Rails.application.secrets.s3_bucket_name,
 
   styles: {
-    mini:     "48x48>",
-    small:    "100x100>",
-    product:  "240x240>",
-    large:    "600x600>"
+    mini:     '48x48>',
+    small:    '100x100>',
+    product:  '240x240>',
+    large:    '600x600>'
   },
 
-  path:          "/products/:id/:style/:basename.:extension",
-  default_url:   "noimage/:style.png",
-  default_style: "product",
+  path:          '/products/:id/:style/:basename.:extension',
+  default_url:   'noimage/:style.png',
+  default_style: 'product',
 }
 
 attachment_config.each do |key, value|
