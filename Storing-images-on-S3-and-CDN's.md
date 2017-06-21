@@ -2,7 +2,8 @@ Solidus stores images using [paperclip](https://github.com/thoughtbot/paperclip)
 
 ```ruby
 # config/initializers/paperclip.rb
-if ENV['AWS_ACCESS_KEY_ID']
+
+Rails.application.secrets.aws_access_key_id
   Paperclip::Attachment.default_options.merge!(
     storage: :fog,
     fog_credentials: {
@@ -22,8 +23,8 @@ Using Cloudfront or other CDN.  If using AWS, the `gem "aws-sdk", "< 2.0"` will 
 
 ```ruby
 # config/initializers/aws.rb
-attachment_config = {
 
+attachment_config = {
   s3_credentials: {
     access_key_id:     Rails.application.secrets.aws_access_key_id,
     secret_access_key: Rails.application.secrets.aws_secret_access_key,
