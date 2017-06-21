@@ -1,6 +1,6 @@
-Solidus stores images using paperclip. You can configure paperclip to store images on s3.
+Solidus stores images using [paperclip](https://github.com/thoughtbot/paperclip). You can configure paperclip to store images on s3.
 
-```
+```ruby
 # config/initializers/paperclip.rb
 if ENV['AWS_ACCESS_KEY_ID']
   Paperclip::Attachment.default_options.merge!(
@@ -20,8 +20,8 @@ end
 
 Using Cloudfront or other CDN.  If using AWS, the `gem "aws-sdk", "< 2.0"` will help.  Note that you need to use the version below 2.0 
 
-```
-#config/initializers/aws.rb
+```ruby
+# config/initializers/aws.rb
 attachment_config = {
 
   s3_credentials: {
