@@ -1,6 +1,11 @@
 Solidus stores images using [paperclip](https://github.com/thoughtbot/paperclip). You can configure paperclip to store images on s3.
 
 ```ruby
+# gemfile
+
+gem 'paperclip'
+gem 'fog'
+
 # config/initializers/paperclip.rb
 
 Rails.application.secrets.aws_access_key_id
