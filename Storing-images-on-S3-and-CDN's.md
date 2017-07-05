@@ -4,7 +4,7 @@ Solidus stores images using [paperclip](https://github.com/thoughtbot/paperclip)
 # gemfile
 
 gem 'paperclip'
-gem 'fog'
+gem 'fog-aws'
 
 # config/initializers/paperclip.rb
 
