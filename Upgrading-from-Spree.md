@@ -12,7 +12,9 @@ Spree 2.2 made some major changes to the way adjustments are handled. Taxes and 
 
 # From Spree 2.2, 2.3, or 2.4
 
-We intend Spree 2.2, 2.3, and 2.4 to be upgradable directly onto Solidus 1.0. We've improved the migrations and added fixed a few issues which should make it an easier upgrade.
+We intend Spree 2.2, 2.3, and 2.4 to be upgradable directly onto Solidus. We've improved the migrations and added fixed a few issues which should make it an easier upgrade.
+
+You may want to start with Solidus 1.4, the last version using Rails 4.2. Solidus 2.0 was the switch to Rails 5. 
 
 For more details please read
 
@@ -27,3 +29,5 @@ For more details please read
 Solidus is a fork of Spree 2.4, and has diverged from Spree 3.0, making this a little more difficult than other upgrades. For 3.0 users looking to upgrade we recommend upgrading to the current Solidus 1.1, which includes updated migrations to support data from spree 3.0.
 
 One major difference is that Solidus doesn't include Spree 3.0's change to a bootstrap frontend and backend.
+
+You may want to start with Solidus 1.4, the last version using Rails 4.2. Solidus 2.0 was the switch to Rails 5. 
