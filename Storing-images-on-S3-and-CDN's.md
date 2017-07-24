@@ -8,7 +8,7 @@ gem 'fog-aws'
 
 # config/initializers/paperclip.rb
 
-Rails.application.secrets.aws_access_key_id
+if Rails.application.secrets.aws_access_key_id
   Paperclip::Attachment.default_options.merge!(
     storage: :fog,
     fog_credentials: {
