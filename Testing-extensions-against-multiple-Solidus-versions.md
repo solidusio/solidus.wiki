@@ -43,8 +43,6 @@ gem 'mysql2'
 gemspec
 ```
 
-Currently (as of 2017-02-07) we need to specify `rails ~> 4.2.7` to work around [bundler/bundler#5359](https://github.com/bundler/bundler/issues/5359)
-
 ## Migrations
 
 Rails 5.0 deprecates inheriting directly from `ActiveRecord::Migration`. Doing so is an error under Rails 5.1. To be able to support both Rails 5.1 and Rails 4.2 from the same extension, we use a helper from [`solidus_support`](https://github.com/solidusio/solidus_support).
