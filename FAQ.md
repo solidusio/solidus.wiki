@@ -103,3 +103,5 @@ in your `Gemfile`:
 ```
 gem 'bourbon', '< 5.0.0'
 ``` 
+
+[bourbon]: https://github.com/thoughtbot/bourbon
