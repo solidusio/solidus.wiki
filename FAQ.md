@@ -67,7 +67,7 @@ coin](https://en.wikipedia.org/wiki/Solidus_(coin)) and is also the name for a
 [forward slash](https://en.wikipedia.org/wiki/Slash_(punctuation)). We also
 like the connotation of "solid" being in the name.
 
-## Why is the namespace `Spree::`?
+## Why is the namespace Spree::?
 
 The `Spree::` namespace is a little confusing, but it's well worth keeping as
 we have good compatibility with most spree 2-4-ish extensions and with existing
