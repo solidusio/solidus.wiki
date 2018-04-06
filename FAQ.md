@@ -22,7 +22,7 @@ someone to maintain it for the newest Solidus release.
 We collate all of the contributed extensions at
 [extensions.solidus.io][extensions].
 
-We also want to insist that all of the solidusio-contrib extneions have good
+We also want to insist that all of the `solidusio-contrib` extensions have good
 test coverage so that we know when they break.
 
 [contrib]: https://github.com/solidusio-contrib
@@ -42,8 +42,8 @@ Here's the usual process:
 2. You need to update all dependencies from `spree_*` to `solidus_*` in the
    extension's `.gemspec` file. So `spree_backend` becomes `solidus_backend`,
    `spree_api` becomes `solidus_api` and so on.
-3. Make adjustments to changes between [spree 2.4][spree-2-4] and the [current
-   version of solidus][releases].
+3. Make adjustments to changes between [Spree 2.4][spree-2-4] and the [current
+   version of Solidus][releases].
 
 The required changes depend on what parts of Solidus the extension extends.
 The process will involve some trial and error.
@@ -87,7 +87,7 @@ but it's usually simpler to just override whole files. If you're just starting
 out, [this video series seems to have helped
 people](https://www.youtube.com/watch?v=kFalBLRMgdI).
 
-## I'm getting an error, `undefined mixin 'display'`. What do I do?
+## I'm getting an error, "undefined mixin 'display'". What do I do?
 
 When [Bourbon][bourbon] hit 5.0.0, it removed a bunch of mixins that older
 versions of Solidus used. Check if your application uses Bourbon, and what
@@ -105,3 +105,13 @@ gem 'bourbon', '< 5.0.0'
 ``` 
 
 [bourbon]: https://github.com/thoughtbot/bourbon
+
+## How to I associate my app's models with Spree::SomeModel? Or, how do change the functionality of Solidus::SomeModel?
+
+Alas, Solidus models are stuck inside the `solidus_core` gem, and you can't just
+edit their source code. If you need to modify a class to support your custom 
+features, you can *decorate* the class.
+
+See [Decorators][decorators] for Solidus's recommended way to do this.
+
+[decorators]: https://github.com/solidusio/solidus/blob/master/guides/extensions/decorators.md
