@@ -1,11 +1,12 @@
-Solidus stores images using [paperclip](https://github.com/thoughtbot/paperclip). You can configure paperclip to store images on s3.
+Solidus stores images using [paperclip](https://github.com/thoughtbot/paperclip). You can configure paperclip to store images on s3 in your own Solidus app.
 
+Add `fog-aws` to your Gemfile
 ```ruby
 # gemfile
-
-gem 'paperclip'
 gem 'fog-aws'
-
+```
+Then create a new initializer file:
+```ruby
 # config/initializers/paperclip.rb
 
 if Rails.application.secrets.aws_access_key_id
@@ -25,7 +26,7 @@ if Rails.application.secrets.aws_access_key_id
 end
 ```
 
-Using Cloudfront or other CDN.  If using AWS, the `gem "aws-sdk", "< 2.0"` will help.  Note that you need to use the version below 2.0 
+If using Cloudfront or other CDN, the following method may work.  The `gem "aws-sdk", "< 2.0"` will help.  Note that you need to use version 2.0 or below.
 
 ```ruby
 # config/initializers/aws.rb
