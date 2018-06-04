@@ -1,7 +1,5 @@
 This page has a list of resources for Solidus development to help people who are
-new to get started.
-
-Feel free to add resources you find to this list.
+new to get started. Feel free to add resources you find to this article.
 
 You can also [join our Slack community](http://slack.solidus.io) a post questions
 that you have in the #support channel. 
