@@ -94,6 +94,14 @@ def self.solidus_version
 end
 ```
 
+and change the CHANGELOG with:
+
+- release date of 2.7.0
+- 2.8.0 (unreleased) line
+
+Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as example.
+
+
 ## Release a new PATCH version
 
 Suppose latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
