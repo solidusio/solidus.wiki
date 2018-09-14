@@ -1,5 +1,3 @@
-# How to release new versions
-
 ## Release a new MINOR version
 
 Let's say latest version on master is 2.7.0.alpha and we want to release a new
