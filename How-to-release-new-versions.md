@@ -1,3 +1,8 @@
+### Let's try gem-release
+
+We merged https://github.com/solidusio/solidus/pull/3060 so on the next release we can try to use it. Please refer to that PR and gem documentation for instruction and try to report the new procedure here.
+
+
 ## Release a new MINOR version
 
 Let's say latest version on master is 2.7.0.alpha and we want to release a new
