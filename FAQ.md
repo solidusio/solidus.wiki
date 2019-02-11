@@ -114,4 +114,4 @@ features, you can *decorate* the class.
 
 See [Decorators][decorators] for Solidus's recommended way to do this.
 
-[decorators]: https://github.com/solidusio/solidus/blob/master/guides/extensions/decorators.md
+[decorators]: https://github.com/solidusio/solidus/blob/master/guides/source/developers/extensions/decorators.html.md
