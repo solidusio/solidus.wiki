@@ -55,19 +55,11 @@ We need to release all gems that compose `solidus` individually before pushing
 it, let's do every step with these commands:
 
 ```sh
-cd core && gem build solidus_core && gem push solidus_core-2.7.0.gem && cd ..
-cd api && gem build solidus_api && gem push solidus_api-2.7.0.gem && cd ..
-cd frontend && gem build solidus_frontend && gem push solidus_frontend-2.7.0.gem && cd ..
-cd backend && gem build solidus_backend && gem push solidus_backend-2.7.0.gem && cd ..
-cd sample && gem build solidus_sample && gem push solidus_sample-2.7.0.gem && cd ..
-gem build solidus.gemspec && gem push solidus-2.7.0.gem
+export SOLIDUS_RELEASE_VERSION=2.7.0
+cd core && gem build solidus_core && gem push solidus_core-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd api && gem build solidus_api && gem push solidus_api-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd frontend && gem build solidus_frontend && gem push solidus_frontend-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd backend && gem build solidus_backend && gem push solidus_backend-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd sample && gem build solidus_sample && gem push solidus_sample-$SOLIDUS_RELEASE_VERSION.gem && cd .. && gem build solidus.gemspec && gem push solidus-$SOLIDUS_RELEASE_VERSION.gem && rm backend/solidus_backend-$SOLIDUS_RELEASE_VERSION.gem core/solidus_core-$SOLIDUS_RELEASE_VERSION.gem frontend/solidus_frontend-$SOLIDUS_RELEASE_VERSION.gem sample/solidus_sample-$SOLIDUS_RELEASE_VERSION.gem solidus-$SOLIDUS_RELEASE_VERSION.gem
 ```
 
-Let's cleanup our folders:
-
-```
-rm backend/solidus_backend-2.7.0.gem core/solidus_core-2.7.0.gem frontend/solidus_frontend-2.7.0.gem sample/solidus_sample-2.7.0.gem solidus-2.7.0.gem
-```
+This command will also clean up our folders with gems files created during with the `gem build` command.
 
 ### Create a GH release
 
@@ -79,7 +71,6 @@ https://github.com/solidusio/solidus/releases
 ### Prepare master for the next version:
 
 In the master branch let's start a 2.8.0.alpha
-
 
 Open `core/lib/spree/core/version.rb` file and change from:
 
@@ -140,19 +131,12 @@ We need to release all gems that compose `solidus` individually before pushing
 it, let's do every step with these commands:
 
 ```sh
-cd core && gem build solidus_core && gem push solidus_core-2.6.1.gem && cd ..
-cd api && gem build solidus_api && gem push solidus_api-2.6.1.gem && cd ..
-cd frontend && gem build solidus_frontend && gem push solidus_frontend-2.6.1.gem && cd ..
-cd backend && gem build solidus_backend && gem push solidus_backend-2.6.1.gem && cd ..
-cd sample && gem build solidus_sample && gem push solidus_sample-2.6.1.gem && cd ..
-gem build solidus.gemspec && gem push solidus-2.6.1.gem
+export SOLIDUS_RELEASE_VERSION=2.6.1
+
+cd core && gem build solidus_core && gem push solidus_core-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd api && gem build solidus_api && gem push solidus_api-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd frontend && gem build solidus_frontend && gem push solidus_frontend-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd backend && gem build solidus_backend && gem push solidus_backend-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd sample && gem build solidus_sample && gem push solidus_sample-$SOLIDUS_RELEASE_VERSION.gem && cd .. && gem build solidus.gemspec && gem push solidus-$SOLIDUS_RELEASE_VERSION.gem && rm backend/solidus_backend-$SOLIDUS_RELEASE_VERSION.gem core/solidus_core-$SOLIDUS_RELEASE_VERSION.gem frontend/solidus_frontend-$SOLIDUS_RELEASE_VERSION.gem sample/solidus_sample-$SOLIDUS_RELEASE_VERSION.gem solidus-$SOLIDUS_RELEASE_VERSION.gem
 ```
 
-Let's cleanup our folders:
-
-```
-rm backend/solidus_backend-2.6.1.gem core/solidus_core-2.6.1.gem frontend/solidus_frontend-2.6.1.gem sample/solidus_sample-2.6.1.gem solidus-2.6.1.gem
-```
+This command will also clean up our folders with gems files created during with the `gem build` command.
 
 ### Create a GH release
 
