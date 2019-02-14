@@ -95,6 +95,11 @@ and change the CHANGELOG with:
 
 Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as example.
 
+### Notify the community
+
+- Blogpost for the solidus website (just copying the CHANGELOG is fine)
+- Slack announcment in #solidus channel
+- Create an update on https://opencollective.com/solidus
 
 ## Release a new PATCH version
 
