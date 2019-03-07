@@ -2,7 +2,6 @@
 
 We merged https://github.com/solidusio/solidus/pull/3060 so on the next release we can try to use it. Please refer to that PR and gem documentation for instruction and try to report the new procedure here.
 
-
 ## Release a new MINOR version
 
 Let's say latest version on master is 2.7.0.alpha and we want to release a new
@@ -95,11 +94,15 @@ and change the CHANGELOG with:
 
 Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as example.
 
+
+### Update extensions matrix
+
+We need to update the extensions matrix on [the new extension template in solidus_cmd](https://github.com/solidusio-contrib/solidus_cmd/blob/master/lib/solidus_cmd/templates/extension/travis.yml) and in all extensions that are part of the matrix. :cry:
+
 ### Notify the community
 
-- Blogpost for the solidus website (just copying the CHANGELOG is fine)
-- Slack announcement in #solidus channel
-- Create an update on https://opencollective.com/solidus
+- Create a blog post for the solidus website (just copying the CHANGELOG is fine)
+- Create an update on https://opencollective.com/solidus. This will also **post a Tweet** on our SolidusIO account and **send a Slack notification** in the #solidus channel.
 
 ## Release a new PATCH version
 
