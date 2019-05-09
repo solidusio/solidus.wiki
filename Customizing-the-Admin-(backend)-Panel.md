@@ -25,7 +25,6 @@ Because currently my admin receives its styles from
  *= require spree/backend
  *= require_self
  *= require_tree .
- *= require spree/backend/solidus_auction
  *= require spree/backend/solidus_trackers
 */
 ```
