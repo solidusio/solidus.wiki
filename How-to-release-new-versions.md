@@ -74,10 +74,14 @@ Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as exam
 
 We need to update the extensions matrix on [the new extension template in solidus_cmd](https://github.com/solidusio-contrib/solidus_cmd/blob/master/lib/solidus_cmd/templates/extension/travis.yml) and in all extensions that are part of the matrix. :cry:
 
+Update https://github.com/solidusio/circleci-orbs-extensions for extensions that use the new CircleCI Orb. Once all extensions will use this we can avoid the previous step. 😸
+
 ### Notify the community
 
 - Create a blog post for the solidus website (just copying the CHANGELOG is fine)
-- Create an update on https://opencollective.com/solidus. This will also **post a Tweet** on our SolidusIO account and **send a Slack notification** in the #solidus channel.
+- Create an update on https://opencollective.com/solidus. 
+- Post a Tweet on our SolidusIO account
+- Notify on Slack in the #solidus channel
 
 ## Release a new PATCH version
 
