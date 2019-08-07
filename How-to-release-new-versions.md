@@ -1,7 +1,5 @@
 ### Let's try gem-release
 
-We merged https://github.com/solidusio/solidus/pull/3060 so on the next release we can try to use it. Please refer to that PR and gem documentation for instruction and try to report the new procedure here.
-
 ## Release a new MINOR version
 
 Let's say latest version on master is 2.9.0.alpha and we want to release a new 2.9.0 version.
@@ -69,7 +67,6 @@ and change the CHANGELOG with:
 
 Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as example.
 
-
 ### Update extensions matrix
 
 We need to update the extensions matrix on [the new extension template in solidus_cmd](https://github.com/solidusio-contrib/solidus_cmd/blob/master/lib/solidus_cmd/templates/extension/travis.yml) and in all extensions that are part of the matrix. :cry:
@@ -85,45 +82,13 @@ Update https://github.com/solidusio/circleci-orbs-extensions for extensions that
 
 ## Release a new PATCH version
 
-Suppose latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
-
-First thing to do is checking out to the right branch:
+Suppose latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version:
 
 ```
 git checkout v2.6
+gem bump -v 2.6.1 --tag --push --remote upstream
+gem release
 ```
-
-Open `core/lib/spree/core/version.rb` file and change from
-
-```ruby
-def self.solidus_version
-  "2.6.0"
-end
-```
-
-to
-
-```ruby
-def self.solidus_version
-  "2.6.1"
-end
-```
-
-### Publish the new version on Rubygems
-
-Now it's time to build and push gems to rubygems. Be sure you have right
-rubygems permissions, take a look at [their guides](https://guides.rubygems.org/publishing/).
-
-We need to release all gems that compose `solidus` individually before pushing
-it, let's do every step with these commands:
-
-```sh
-export SOLIDUS_RELEASE_VERSION=2.6.1
-
-cd core && gem build solidus_core && gem push solidus_core-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd api && gem build solidus_api && gem push solidus_api-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd frontend && gem build solidus_frontend && gem push solidus_frontend-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd backend && gem build solidus_backend && gem push solidus_backend-$SOLIDUS_RELEASE_VERSION.gem && cd .. && cd sample && gem build solidus_sample && gem push solidus_sample-$SOLIDUS_RELEASE_VERSION.gem && cd .. && gem build solidus.gemspec && gem push solidus-$SOLIDUS_RELEASE_VERSION.gem && rm backend/solidus_backend-$SOLIDUS_RELEASE_VERSION.gem core/solidus_core-$SOLIDUS_RELEASE_VERSION.gem frontend/solidus_frontend-$SOLIDUS_RELEASE_VERSION.gem sample/solidus_sample-$SOLIDUS_RELEASE_VERSION.gem solidus-$SOLIDUS_RELEASE_VERSION.gem
-```
-
-This command will also clean up our folders with gems files created during with the `gem build` command.
 
 ### Create a GH release
 
