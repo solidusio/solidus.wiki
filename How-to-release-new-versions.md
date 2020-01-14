@@ -1,6 +1,7 @@
 ## Release a new MINOR version
 
-Let's say latest version on master is 2.9.0.alpha and we want to release a new 2.9.0 version.
+Let's say the latest version on master is 2.9.0.alpha and we want 
+to release a new 2.9.0 version.
 
 These are the steps required for the release to happen:
 
@@ -42,7 +43,7 @@ The first command will take care of:
 - Pushing a commit with the change to the new branch in the upstream repository
 - Creating and pushing a new git tag `2.9.0`
 
-The `gem release` part will actually push new `2.9.0` gems to RubyGems.
+The `gem release` command will actually push new `2.9.0` gems to RubyGems.
 
 ### Create a GH release
 
@@ -77,11 +78,11 @@ and change the CHANGELOG with:
 
 Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as example.
 
-### Update extensions matrix
-
-We need to update the extensions matrix on [the new extension template in solidus_cmd](https://github.com/solidusio-contrib/solidus_cmd/blob/master/lib/solidus_cmd/templates/extension/travis.yml) and in all extensions that are part of the matrix. :cry:
+### Update extensions builds & security page
 
 Update https://github.com/solidusio/circleci-orbs-extensions for extensions that use the new CircleCI Orb. Once all extensions will use this we can avoid the previous step. 😸
+
+Also, update https://solidus.io/security/ with the new version.
 
 ### Notify the community
 
@@ -96,7 +97,7 @@ Suppose latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version:
 
 ```
 git checkout v2.6
-gem bump -v 2.6.1 --tag --push --remote upstream
+gem bump -v patch --tag --push --remote upstream
 gem release
 ```
 
