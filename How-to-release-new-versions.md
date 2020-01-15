@@ -13,13 +13,13 @@ walk through it and understand if there are changes that can impact their
 stores. Take a look at the current [CHANGELOG](https://github.com/solidusio/solidus/blob/master/CHANGELOG.md) to better understand how to update it.
 
 A fast way to generate a CHANGELOG is via [github_fast_changelog](https://github.com/jhawthorn/github_fast_changelog). For example,
-the commands to create the 2.10 changelog before the release should be:
+the commands to create the 2.9 changelog before the release should be:
 
 
 ```
 gem install github_fast_changelog
 export GITHUB_ACCESS_TOKEN=...
-git rev-list v2.9...master | github_fast_changelog solidusio/solidus > CHANGELOG_2.10.md
+git rev-list v2.8...master | github_fast_changelog solidusio/solidus > CHANGELOG_2.9.md
 ```
 
 Now we can adjust the format of the file to match the main CHANGELOG.md and create a PR.
