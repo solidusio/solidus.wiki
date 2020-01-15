@@ -80,7 +80,7 @@ Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as exam
 
 ### Update extensions builds & security page
 
-Update https://github.com/solidusio/circleci-orbs-extensions for extensions that use the new CircleCI Orb. Once all extensions will use this we can avoid the previous step. 😸
+Update https://github.com/solidusio/circleci-orbs-extensions for extensions that use the new CircleCI Orb.
 
 Also, update https://solidus.io/security/ with the new version.
 
