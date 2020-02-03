@@ -82,7 +82,11 @@ Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as exam
 
 Update https://github.com/solidusio/circleci-orbs-extensions for extensions that use the new CircleCI Orb.
 
-Also, update https://solidus.io/security/ with the new version.
+Also, in the [Solidus main website repository](https://github.com/solidusio/solidus-site):
+
+- update https://solidus.io/security/ with the new version.
+- update extensions [extensions page versions](https://github.com/solidusio/solidus-site/blob/master/lib/solidus/extension.rb#L3)
+
 
 ### Notify the community
 
