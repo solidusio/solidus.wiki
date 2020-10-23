@@ -92,7 +92,7 @@ This will change the supported versions at:
 - https://solidus.io/security/
 - https://solidus.io/extensions/
 ​
-#### Example App (for the Heroku button)
+#### [Example App](https://github.com/solidusio/solidus-example-app) (for the Heroku button)
 ​
 ```shell
 cd ..                               # Go up one dir relative to the solidus repo.
