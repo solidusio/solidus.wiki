@@ -84,12 +84,13 @@ Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as exam
 ​
 Update https://github.com/solidusio/circleci-orbs-extensions for extensions that use the new CircleCI Orb.
 ​
-#### Security Page
+#### Solidus Website
 ​
-Also, in the [Solidus main website repository](https://github.com/solidusio/solidus-site):
+Also, in the [Solidus main website repository](https://github.com/solidusio/solidus-site) add the new version in https://github.com/solidusio/solidus-site/blob/1a6a7386d7ca85400be31bfe38f903da84844bb2/data/versions.yml. 
+This will change the supported versions at:
 ​
-- update https://solidus.io/security/ with the new version.
-- update extensions [extensions page versions](https://github.com/solidusio/solidus-site/blob/master/lib/solidus/extension.rb#L3)
+- https://solidus.io/security/
+- https://solidus.io/extensions/
 ​
 #### Example App (for the Heroku button)
 ​
