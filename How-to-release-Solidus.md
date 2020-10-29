@@ -112,9 +112,20 @@ solidus/bin/rails-application-template
 - Post a Tweet on our SolidusIO account
 - Notify on Slack in the #solidus channel
 ​
+
+### Update API documentation
+
+We need to start generating the API documentation for the new unreleased version in Spotlight.
+Go to https://next.stoplight.io/, log in or sign up and ask some other core team member for permissions.
+
+You should now: 
+
+1. Release the API version corresponding to the version just released (`2.9` in the example above);
+2. Create a new version corresponding to the new unreleased version (`2.10` in the example above);
+
 ## Release a new PATCH version
 ​
-Suppose latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version:
+Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version:
 ​
 ```shell
 git checkout v2.6
