@@ -1,6 +1,36 @@
-## Release on RubyGems
+## Automated release with `solidus_dev_support`
 
-Being sure you are on master:
+When the extension uses an up-to-date version of [solidus_dev_support](https://github.com/solidusio/solidus_dev_support) you can release the new version by using the following commands (remember to adjust the version number):
+
+```bash
+bundle exec gem bump -v 1.6.0
+bin/rake changelog
+git commit -a --amend	
+git push	
+bundle exec gem release
+```
+
+## Manual release
+
+When the extension cannot take advantage of the facilities provided by `solidus_dev_support` you'll need to manually release the extension on Rubygems and update the changelog.  
+
+### Release on RubyGems
+
+Install and configure the gems [gem-release](https://github.com/svenfuchs/gem-release) and [github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator)`.
+
+The extension must have a properly configured `.gem_release.yml` file, like this one from `solidus_stripe` (remember to adjust the `file` path and the `message` body with the proper information):
+
+```yml
+# .gem_release.yml
+
+bump:
+  recurse: false
+  file: 'lib/solidus_stripe/version.rb'
+  message: Bump Solidus Stripe to %{version}
+  tag: true
+```
+
+Be sure you are on `master` branch, then:
 
 ```bash
 gem bump -v minor --tag --release --push
@@ -12,7 +42,7 @@ or, if the main repo is in another git remote:
 gem bump -v minor --tag --release --push --remote upstream
 ```
 
-## Update CHANGELOG
+### Update CHANGELOG
 
 ```bash
 bundle exec github_changelog_generator --user EXTENSION_ORG --project EXTENSION_NAME --token YOUR_TOKEN
@@ -22,7 +52,4 @@ git push master
 # or
 git push upstream master
 ```
-
-
-
 
