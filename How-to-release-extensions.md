@@ -6,7 +6,7 @@ When the extension uses an up-to-date version of [solidus_dev_support](https://g
 bundle exec gem bump -v 1.6.0
 bin/rake changelog
 git commit -a --amend	
-git push	
+git push --follow-tags <remote>
 bundle exec gem release
 ```
 
