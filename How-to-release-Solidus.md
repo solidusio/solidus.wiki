@@ -53,7 +53,7 @@ https://github.com/solidusio/solidus/releases
 ​
 ### Prepare master for the next version:
 ​
-In the master branch let's start a 2.10.0.alpha
+In the master branch let's start a 2.10.0.alpha.
 ​
 Open `core/lib/spree/core/version.rb` file and change from:
 ​
@@ -76,9 +76,9 @@ and change the CHANGELOG with:
 - release date of 2.9.0
 - 2.10.0 (unreleased) line
 ​
-Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as example.
+Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as an example.
 ​
-### Update extensions builds, security page, and the example-app
+### Update the extensions builds, security page, and the example-app
 ​
 #### CircleCI Extension Builds
 ​
@@ -86,7 +86,8 @@ Update https://github.com/solidusio/circleci-orbs-extensions for extensions that
 ​
 #### Solidus Website
 ​
-Also, in the [Solidus main website repository](https://github.com/solidusio/solidus-site) add the new version in https://github.com/solidusio/solidus-site/blob/1a6a7386d7ca85400be31bfe38f903da84844bb2/data/versions.yml. 
+Also, in the [Solidus main website repository](https://github.com/solidusio/solidus-site) add the new version in https://github.com/solidusio/solidus-site/blob/1a6a7386d7ca85400be31bfe38f903da84844bb2/data/versions.yml.
+
 This will change the supported versions at:
 ​
 - https://solidus.io/security/
@@ -107,12 +108,11 @@ solidus/bin/rails-application-template
 ​
 ### Notify the community
 ​
-- Create a blog post for the solidus website (just copying the CHANGELOG is fine)
+- Create a blog post for the solidus website (just copying the CHANGELOG is fine).
 - Create an update on https://opencollective.com/solidus. 
-- Post a Tweet on our SolidusIO account
-- Notify on Slack in the #solidus channel
+- Post a Tweet on our SolidusIO account.
+- Notify on Slack in the #solidus channel.
 ​
-
 ### Update API documentation
 
 We need to start generating the API documentation for the new unreleased version in Spotlight.
