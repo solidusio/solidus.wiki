@@ -2,6 +2,7 @@
 
 - Change the deprecation horizon to the next Major.
 - Follow all the steps of the Minor version 👇
+- Post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
 
 ## Release a new Minor version
 ​
