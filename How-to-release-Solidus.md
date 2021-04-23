@@ -1,4 +1,9 @@
-## Release a new Major or Minor version
+## Release a new Major version
+
+- Change the deprecation horizon to the next Major.
+- Follow all the steps of the Minor version 👇
+
+## Release a new Minor version
 ​
 Let's say the latest version on master is 2.9.0.alpha and we want 
 to release a new 2.9.0 version.
