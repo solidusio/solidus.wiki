@@ -30,6 +30,12 @@ git rev-list v2.8...master | github_fast_changelog solidusio/solidus > CHANGELOG
 ​
 Now we can adjust the format of the file to match the main CHANGELOG.md and create a PR.
 ​
+### Update Solidus version in the docker-compose.yml file
+
+Just change here with the new version:
+
+https://github.com/solidusio/solidus/blob/e92f4dcf458347821f8871f0b89a6aedd30076d1/docker-compose.yml#L30
+
 ### Run the gem release command
 ​
 We can use [gem-release](https://github.com/svenfuchs/gem-release) to 
