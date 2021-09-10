@@ -30,12 +30,6 @@ git rev-list v2.8...master | github_fast_changelog solidusio/solidus > CHANGELOG
 ​
 Now we can adjust the format of the file to match the main CHANGELOG.md and create a PR.
 ​
-### Update Solidus version in the docker-compose.yml file
-
-Just change here with the new version:
-
-https://github.com/solidusio/solidus/blob/e92f4dcf458347821f8871f0b89a6aedd30076d1/docker-compose.yml#L30
-
 ### Run the gem release command
 ​
 We can use [gem-release](https://github.com/svenfuchs/gem-release) to 
@@ -67,6 +61,8 @@ Please, also create a GH Discussion for the new Minor release to create a channe
 ​
 ### Prepare master for the next version:
 ​
+#### Update gemspecs version
+
 In the master branch let's start a 2.10.0.alpha.
 ​
 Open `core/lib/spree/core/version.rb` file and change from:
@@ -85,11 +81,16 @@ def self.solidus_version
 end
 ```
 ​
-and change the CHANGELOG with:
-​
-- release date of 2.9.0.
-- 2.10.0 (unreleased) line.
+#### Update Solidus version in the docker-compose.yml file
 
+Just change here with the new version (eg. `2.10.0` without the `.alpha` part):
+
+https://github.com/solidusio/solidus/blob/e92f4dcf458347821f8871f0b89a6aedd30076d1/docker-compose.yml#L30
+
+#### Update the CHANGELOG:
+​
+- update the released date for 2.9.0.
+- add a 2.10.0 (unreleased) line.
 ​
 Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as an example.
 ​
