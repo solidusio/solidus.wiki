@@ -62,6 +62,8 @@ The `gem release` command will actually push new `2.9.0` gems to RubyGems.
 Now you can go on GH and create a release into:
 ​
 https://github.com/solidusio/solidus/releases
+
+Please, also create a GH Discussion for the new Minor release to create a channel for people to submit bugs updating.
 ​
 ### Prepare master for the next version:
 ​
