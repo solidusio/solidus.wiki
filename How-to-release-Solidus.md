@@ -85,8 +85,9 @@ end
 ​
 and change the CHANGELOG with:
 ​
-- release date of 2.9.0
-- 2.10.0 (unreleased) line
+- release date of 2.9.0.
+- 2.10.0 (unreleased) line.
+
 ​
 Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as an example.
 ​
