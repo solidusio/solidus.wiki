@@ -141,7 +141,11 @@ You should now:
 
 ## Release a new Patch version
 ​
-Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version:
+Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
+
+First, make sure [the CHANGELOG is up to date](https://github.com/solidusio/solidus/wiki/How-to-release-Solidus#make-sure-changelogmd-is-up-to-date).
+
+Then:
 ​
 ```shell
 git checkout v2.6
