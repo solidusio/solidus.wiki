@@ -143,7 +143,6 @@ You should now:
 ​
 Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
 
-First, make sure [the CHANGELOG is up to date](https://github.com/solidusio/solidus/wiki/How-to-release-Solidus#make-sure-changelogmd-is-up-to-date).
 
 Then:
 ​
@@ -152,6 +151,8 @@ git checkout v2.6
 gem bump -v patch --tag --push --remote upstream
 gem release
 ```
+
+After that, make sure you [update the Changelog](https://github.com/solidusio/solidus/wiki/How-to-release-Solidus#make-sure-changelogmd-is-up-to-date) on master. If the fix comes from private forks on a Github security advisory, you'll have to add those entries manually, as they don't come from regular PRs.
 ​
 ### Create a GitHub release
 ​
