@@ -4,7 +4,7 @@ When the extension uses an up-to-date version of [solidus_dev_support](https://g
 
 ```bash
 bundle exec gem bump -v 1.6.0
-# For the next step, you may need to generate a token in https://github.com/settings/tokens and provide it as the `GITHUB_CHANGELOG_TOKEN` environment variable
+# For the next step, you may need to generate a token in https://github.com/settings/tokens and provide it as the `CHANGELOG_GITHUB_TOKEN` environment variable
 bin/rake changelog
 git commit -a --amend	
 git push --follow-tags <remote>
