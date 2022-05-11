@@ -1,5 +1,15 @@
 ## Release a new Major version
 
+To release a new Major version we try to respect this simple principle: 
+
+> The only difference between a Major version and the last Minor of the past series is the removal of deprecated code. 
+
+For example, v2.11 is identical to v3.0. The only difference is that in v3.0 we removed all of the code deprecated during the v2.x cycle. 
+
+This is not always possible. There are some things that cannot be easily deprecated. For those exceptions, we just make the change in the major being as explicit as possible about it in the CHANGELOG.
+
+The technical steps to release a new Major version are:
+
 - Change the deprecation horizon to the next Major.
 - Follow all the steps of the Minor version 👇
 - Post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
