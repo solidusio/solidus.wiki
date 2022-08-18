@@ -139,7 +139,7 @@ solidus/bin/rails-application-template
 - Create a blog post for the solidus website (just copying the CHANGELOG is fine).
 - Create an update on https://opencollective.com/solidus. 
 - Post a Tweet on our SolidusIO account.
-- Notify on Slack in the #solidus channel.
+- Notify on Slack in the #general channel.
 ​
 ### Update API documentation
 
