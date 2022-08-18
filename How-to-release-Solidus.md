@@ -90,6 +90,8 @@ def self.solidus_version
   "2.10.0.alpha"
 end
 ```
+
+Also, update the version returned in the `.previous_solidus_minor_version` method to `2.9`.
 ​
 #### Update Solidus version in the docker-compose.yml file
 
