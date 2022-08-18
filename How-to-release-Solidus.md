@@ -39,10 +39,6 @@ git rev-list v2.8...master | github_fast_changelog solidusio/solidus > CHANGELOG
 ```
 ​
 Now we can adjust the format of the file to match the main CHANGELOG.md and create a PR.
-
-Note: when releasing a patch version for a minor that is not the current one (for example,
-when releasing 2.11.15 and the current major release is 3.2) we only update the changelog
-on the master branch, so that it will include all releases. 
 ​
 ### Run the gem release command
 ​
@@ -156,7 +152,6 @@ You should now:
 ## Release a new Patch version
 ​
 Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
-
 
 Then:
 ​
