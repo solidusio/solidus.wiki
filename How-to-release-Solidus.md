@@ -104,7 +104,7 @@ https://github.com/solidusio/solidus/blob/e92f4dcf458347821f8871f0b89a6aedd30076
 - update the released date for 2.9.0.
 - add a 2.10.0 (unreleased) line.
 ​
-Take a look at [this PR](https://github.com/solidusio/solidus/pull/2846) as an example.
+Take a look at [this PR](https://github.com/solidusio/solidus/pull/4519) as an example.
 ​
 ### Update the extensions builds, security page, and the example-app
 ​
