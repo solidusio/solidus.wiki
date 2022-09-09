@@ -139,6 +139,7 @@ solidus/bin/rails-application-template
 - Post a Tweet on our SolidusIO account.
 - Create a GitHub Discussion for the new Minor release in the Announcements category (eg. https://github.com/solidusio/solidus/discussions/4161).
 - Notify on Slack in the #general channel.
+- Add the new version to the [list on the repository wiki](https://github.com/solidusio/solidus/wiki).
 ​
 ### Update API documentation
 
