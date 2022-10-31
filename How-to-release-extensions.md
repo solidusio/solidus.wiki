@@ -11,6 +11,8 @@ git push --follow-tags <remote>
 bundle exec gem release
 ```
 
+Create the [release on Github](#create-the-release-on-github).
+
 ## Manual release
 
 When the extension cannot take advantage of the facilities provided by `solidus_dev_support` you'll need to manually release the extension on Rubygems and update the changelog.  
@@ -54,3 +56,6 @@ git push master
 git push upstream master
 ```
 
+### Create the Release on GitHub
+
+Create a new release from GitHub (e.g., from https://github.com/solidusio/solidus_auth_devise/releases/new) and copy the contents from the new version section in the Changelog.
