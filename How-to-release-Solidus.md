@@ -15,6 +15,8 @@ The technical steps to release a new Major version are:
 - Post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
 
 ## Release a new Minor version
+
+​> For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) as well at the same version before releasing a patch version
 ​
 Let's say the latest version on master is 2.9.0.alpha and we want 
 to release a new 2.9.0 version.
@@ -152,7 +154,9 @@ You should now:
 2. Create a new version corresponding to the new unreleased version (`2.10` in the example above);
 
 ## Release a new Patch version
-​
+
+​> For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) as well at the same version before releasing a patch version
+
 Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
 
 Then:
