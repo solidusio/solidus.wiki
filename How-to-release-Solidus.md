@@ -17,7 +17,7 @@ The technical steps to release a new Major version are:
 ## Release a new Minor version
 
 > For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) as well at the same version before releasing a patch version.
-​
+
 Let's say the latest version on master is 2.9.0.alpha and we want 
 to release a new 2.9.0 version.
 ​
