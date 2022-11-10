@@ -36,3 +36,4 @@ All releases including patches can be found on the [releases page](https://githu
 ## Core Team Guides
 
 * [How to release new versions](https://github.com/solidusio/solidus/wiki/How-to-release-Solidus)
+* [How to release extensions](https://github.com/solidusio/solidus/wiki/How-to-release-extensions)
