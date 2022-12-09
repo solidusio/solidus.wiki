@@ -3,21 +3,25 @@
 When the extension uses an up-to-date version of [solidus_dev_support](https://github.com/solidusio/solidus_dev_support) you can release the new version by using the following commands (remember to adjust the version number):
 
 ```bash
-bundle exec gem bump -v 1.6.0
-# For the next step, you may need to generate a token in https://github.com/settings/tokens and provide it as the `CHANGELOG_GITHUB_TOKEN` environment variable
-bin/rake changelog
-git commit -a --amend	
+
+bundle exec gem bump -v 1.6.0 --no-commit
+bin/rake changelog # A $CHANGELOG_GITHUB_TOKEN is required, generate one via https://github.com/settings/tokens
+git add CHANGELOG.md lib/**/version.rb
+git commit -m "Release v1.6.0"
+git tag -m "Release v1.6.0" v1.6.0
 git push --follow-tags <remote>
 bundle exec gem release
 ```
 
-Create the [release on Github](#create-the-release-on-github).
+Then create a new release in GitHub (e.g., from https://github.com/solidusio/solidus_auth_devise/releases) using the newly pushed tag as a starting point, and copying the contents from the newly generated Changelog section as the description.
 
-## Manual release
+That's it! Happy releasing!
 
-When the extension cannot take advantage of the facilities provided by `solidus_dev_support` you'll need to manually release the extension on Rubygems and update the changelog.  
+## Manual configuration without `solidus_dev_support`
 
-### Release on RubyGems
+When the extension cannot take advantage of the facilities provided by `solidus_dev_support` you'll need to manually configure `gem-release` and `github_changelog_generator`.  
+
+### Configure `gem-release`
 
 Install and configure the gems [gem-release](https://github.com/svenfuchs/gem-release) and [github-changelog-generator](https://github.com/github-changelog-generator/github-changelog-generator)`.
 
@@ -30,32 +34,19 @@ bump:
   recurse: false
   file: 'lib/solidus_stripe/version.rb'
   message: Bump Solidus Stripe to %{version}
-  tag: true
+  tag: false
 ```
 
-Be sure you are on `master` branch, then:
+Now the command above should work fine: `bundle exec gem bump -v 1.6.0 --no-commit`.
 
-```bash
-gem bump -v minor --tag --release --push
-```
+### Configure `github_changelog_generator`
 
-or, if the main repo is in another git remote:
-
-```bash
-gem bump -v minor --tag --release --push --remote upstream
-```
-
-### Update CHANGELOG
+Run `bundle add github_changelog_generator` to add the gem to the bundle and then replace the `changelog` rake task from the instructions above with:
 
 ```bash
 bundle exec github_changelog_generator --user EXTENSION_ORG --project EXTENSION_NAME --token YOUR_TOKEN
-git commit -am 'Update CHANGELOG'
-
-git push master
-# or
-git push upstream master
 ```
 
-### Create the Release on GitHub
+## Create the Release on GitHub
 
 Create a new release from GitHub (e.g., from https://github.com/solidusio/solidus_auth_devise/releases/new) and copy the contents from the new version section in the Changelog.
