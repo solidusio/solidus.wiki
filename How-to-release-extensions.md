@@ -3,13 +3,13 @@
 When the extension uses an up-to-date version of [solidus_dev_support](https://github.com/solidusio/solidus_dev_support) you can release the new version by using the following commands (remember to adjust the version number):
 
 ```bash
-
-bundle exec gem bump -v 1.6.0 --no-commit
+export new_version="1.6.0"
+bundle exec gem bump -v $new_version --no-commit
 bin/rake changelog # A $CHANGELOG_GITHUB_TOKEN is required, generate one via https://github.com/settings/tokens
 git add CHANGELOG.md lib/**/version.rb
-git commit -m "Release v1.6.0"
-git tag -m "Release v1.6.0" v1.6.0
-git push --follow-tags <remote>
+git commit -m "Release v$new_version"
+git tag -m "Release v$new_version" v$new_version
+git push --follow-tags # <remote>
 bundle exec gem release
 ```
 
