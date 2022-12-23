@@ -116,10 +116,6 @@ end
 
 Also, update the version returned in the `.previous_solidus_minor_version` method to `2.10`, and the one in `docker-compose.yml` to `2.10.0.dev`.
 ​
-#### Update Solidus version in the docker-compose.yml file
-
-Just change here with the new version (eg. `2.10.0.dev`).
-​
 ### Steps outside of the repository
 
 #### Solidus starter frontend
