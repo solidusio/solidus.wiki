@@ -44,7 +44,6 @@ stores. Take a look at the current [CHANGELOG](https://github.com/solidusio/soli
 A fast way to generate a CHANGELOG is via [github_fast_changelog](https://github.com/jhawthorn/github_fast_changelog). For example,
 the commands to create the 2.9 changelog before the release should be:
 ​
-​
 ```shell
 gem install github_fast_changelog
 export GITHUB_ACCESS_TOKEN=...
