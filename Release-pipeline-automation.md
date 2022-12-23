@@ -95,12 +95,12 @@ Most of the automation mentioned above needs information about the active pipeli
 
 ```mermaid
 flowchart LR
-  Contributor("USER")
-  Maintainer("MAINTAINER")
-  TriageWorkflow("WORKFLOW: Triage")
-  EnsureLabelWorkflow("WORKFLOW: Ensure Label")
-  PrepareReleaseWorkflow("WORKFLOW: Prepare release")
-  PreparePostReleaseWorkflow("WORKFLOW: Prepare post-release")
+  Contributor("🧕")
+  Maintainer("🤓")
+  TriageWorkflow("🧮 Triage")
+  EnsureLabelWorkflow("🧮 Ensure Label")
+  PrepareReleaseWorkflow("🧮 Prepare release")
+  PreparePostReleaseWorkflow("🧮 Prepare post-release")
   Contributor-->ContributionPR
   Maintainer-->PrepareReleasePR
   ContributionPR --> TriageWorkflow --> EnsureLabelWorkflow --> Draft
@@ -111,9 +111,9 @@ flowchart LR
   PreparePostReleaseWorkflow -- master? --> Branch
   PreparePostReleaseWorkflow -- publish --> Draft
   subgraph "Pull requests"
-    PrepareReleasePR("PR: Prepare release (changelog:skip, release:generate)")
-    PreparePostReleasePR("PR: Prepare post-release")
-    ContributionPR("PR: Contribution (changelog:solidus_core)")
+    PrepareReleasePR("🔃 Prepare release (changelog:skip, release:generate)")
+    PreparePostReleasePR("🔃 Prepare post-release")
+    ContributionPR("🔃 Contribution (changelog:solidus_core)")
   end
   subgraph "Release notes"
     Draft("Draft")
