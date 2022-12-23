@@ -1,24 +1,37 @@
-## Release a new Major version
+**Notice about major releases**
 
-To release a new Major version we try to respect this simple principle: 
+To release a new Major version, we try to respect this simple principle: 
 
 > The only difference between a Major version and the last Minor of the past series is the removal of deprecated code. 
 
-For example, v2.11 is identical to v3.0. The only difference is that in v3.0 we removed all of the code deprecated during the v2.x cycle. 
+For example, v2.11 is identical to v3.0. The only difference is that in v3.0, we removed all of the code deprecated during the v2.x cycle. 
 
-This is not always possible. There are some things that cannot be easily deprecated. For those exceptions, we just make the change in the major being as explicit as possible about it in the CHANGELOG.
+This is not always possible. Some things cannot be easily deprecated. For those exceptions, we just make the change in the major, being as explicit as possible about it in the upgrade instructions.
+
+**Notice about solidus_frontend until we remove it from the meta-gem**
+
+For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) at the target version before releasing a new version of the core gems.
+
+# Automatic releasing
+
+Take a look at how to [prepare a release](https://github.com/solidusio/solidus/wiki/Release-pipeline-automation#preparing-a-release) by leveraging our automatic release process.
+
+For minor and major releases, after that, we need to perform the required [steps outside of the repository](#steps-outside-of-the-repository).
+
+# Manual releasing
+
+## Release a new Major version
 
 The technical steps to release a new Major version are:
 
 - Change the deprecation horizon to the next Major.
 - Follow all the steps of the Minor version 👇
-- Post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
 
 ## Release a new Minor version
 
 > For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) at the target version before releasing a new version of the core gems and create a new matching branch (e.g. v3.2) in [solidus_starter_frontend](https://github.com/solidusio/solidus_starter_frontend).
 
-Let's say the latest version on master is 2.9.0.alpha and we want 
+Let's say the latest version on master is 2.9.0.alpha, and we want 
 to release a new 2.9.0 version.
 ​
 These are the steps required for the release to happen:
@@ -26,8 +39,8 @@ These are the steps required for the release to happen:
 ### Make sure CHANGELOG.md is up to date
 ​
 Our CHANGELOG is where all the major changes are listed. It's a great
-resource for developers that want to update their store since they can
-walk through it and understand if there are changes that can impact their
+resource for developers who want to update their store since they can
+walk through it and understand if changes can impact their
 stores. Take a look at the current [CHANGELOG](https://github.com/solidusio/solidus/blob/master/CHANGELOG.md) to better understand how to update it.
 ​
 A fast way to generate a CHANGELOG is via [github_fast_changelog](https://github.com/jhawthorn/github_fast_changelog). For example,
@@ -40,28 +53,36 @@ export GITHUB_ACCESS_TOKEN=...
 git rev-list v2.8...master | github_fast_changelog solidusio/solidus > CHANGELOG_2.9.md
 ```
 ​
-Now we can adjust the format of the file to match the main CHANGELOG.md and create a PR.
+Now we can adjust the file format to match the main CHANGELOG.md.
 ​
 ### Run the gem release command
 ​
 We can use [gem-release](https://github.com/svenfuchs/gem-release) to 
 automate the release here. 
 ​
-From the `master` branch you can run:
+From the `master` branch, you can run:
 ​
 ```shell
-gem bump -v 2.9.0 --branch v2.9 --tag --push --remote upstream
+gem bump -v 2.9.0
+git commit -am 'Bump version and update Changelog'
+```
+
+
+
+You can now create a PR with the changes. Once it's merged:
+
+```shell
+git pull upstream master
+git tag v2.9
+git checkout -b v2.9
+git push --follow-tags --set-upstream upstream v2.9
+```
+
+We can now release the new version to RubyGems.
+
+```
 gem release
 ```
-​
-The first command will take care of:
-​
-- Checking out a new `v2.9` branch
-- Bumping solidus version to `2.9.0` changing it at `core/lib/spree/core/version.rb` 
-- Pushing a commit with the change to the new branch in the upstream repository
-- Creating and pushing a new git tag `2.9.0`
-​
-The `gem release` command will actually push new `2.9.0` gems to RubyGems.
 ​
 ### Create a GH release
 ​
@@ -73,13 +94,13 @@ https://github.com/solidusio/solidus/releases
 ​
 #### Update gemspecs version
 
-In the master branch let's start a 2.10.0.alpha.
+In the master branch let's start a 2.10.0.dev.
 ​
 Open `core/lib/spree/core/version.rb` file and change from:
 ​
 ```ruby
 def self.solidus_version
-  "2.9.0"
+  "2.10.0"
 end
 ```
 ​
@@ -87,26 +108,21 @@ to:
 ​
 ```ruby
 def self.solidus_version
-  "2.10.0.alpha"
+  "2.10.0.dev"
 end
 ```
 
-Also, update the version returned in the `.previous_solidus_minor_version` method to `2.9`.
+Also, update the version returned in the `.previous_solidus_minor_version` method to `2.10`.
 ​
 #### Update Solidus version in the docker-compose.yml file
 
-Just change here with the new version (eg. `2.10.0` without the `.alpha` part):
+Just change here with the new version (eg. `2.10.0.dev`).
+​
+### Steps outside of the repository
 
-https://github.com/solidusio/solidus/blob/e92f4dcf458347821f8871f0b89a6aedd30076d1/docker-compose.yml#L30
+#### Solidus starter frontend
 
-#### Update the CHANGELOG:
-​
-- update the released date for 2.9.0.
-- add a 2.10.0 (unreleased) line.
-​
-Take a look at [this PR](https://github.com/solidusio/solidus/pull/4519) as an example.
-​
-### Update the extensions builds, security page, and the example-app
+Create a new matching branch (e.g. v2.9) in [solidus_starter_frontend](https://github.com/solidusio/solidus_starter_frontend).
 ​
 #### CircleCI Extension Builds
 ​
@@ -134,7 +150,7 @@ test -d solidus-example-app && \    # If it's not the first time the app is gene
 solidus/bin/rails-application-template
 ```
 ​
-### Notify the community
+#### Notify the community
 ​
 - Create a blog post for the solidus website (just copying the CHANGELOG is fine).
 - Create an update on https://opencollective.com/solidus. 
@@ -142,8 +158,12 @@ solidus/bin/rails-application-template
 - Create a GitHub Discussion for the new Minor release in the Announcements category (eg. https://github.com/solidusio/solidus/discussions/4161).
 - Notify on Slack in the #general channel.
 - Add the new version to the [list on the repository wiki](https://github.com/solidusio/solidus/wiki).
+
+#### Post on RubyFlow
+
+For major releases, post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
 ​
-### Update API documentation
+#### Update API documentation
 
 We need to start generating the API documentation for the new unreleased version in Spotlight.
 Go to https://next.stoplight.io/, log in or sign up and ask some other core team member for permissions.
@@ -155,20 +175,21 @@ You should now:
 
 ## Release a new Patch version
 
-> For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) at the target version before releasing a new version of the core gems.
-
-Suppose the latest 2.6.x is 2.6.0 and we want to release a new 2.6.1 version.
+Suppose the latest 2.6.x is 2.6.0, and we want to release a new 2.6.1 version.
 
 Then:
-​
+
+- Make sure you [update the Changelog](https://github.com/solidusio/solidus/wiki/How-to-release-Solidus#make-sure-changelogmd-is-up-to-date). If the fix comes from private forks on a Github security advisory, you'll have to add those entries manually, as they don't come from regular PRs.
+
+​- Run:
 ```shell
 git checkout v2.6
 gem bump -v patch --tag --push --remote upstream
 gem release
 ```
 
-After that, make sure you [update the Changelog](https://github.com/solidusio/solidus/wiki/How-to-release-Solidus#make-sure-changelogmd-is-up-to-date) on master. If the fix comes from private forks on a Github security advisory, you'll have to add those entries manually, as they don't come from regular PRs.
-​
+- Update the current version to the next `.dev` one and push the changes.
+
 ### Create a GitHub release
 ​
 Now you can go on GitHub and create a release into:
