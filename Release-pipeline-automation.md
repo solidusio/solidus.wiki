@@ -90,3 +90,38 @@ Most of the automation mentioned above needs information about the active pipeli
     - It's one minor level higher than the candidate tag when we don't specify that a candidate will be the last minor release (see [how to prepare a release](#preparing-a-release)).
     - It's one major level higher than the current tag when we specify that a candidate till be the last minor release.
   - For v* branches, it's one patch level higher than the to-be-released tag.
+
+## Diagram
+
+```mermaid
+flowchart LR
+  Contributor("USER")
+  Maintainer("MAINTAINER")
+  TriageWorkflow("WORKFLOW: Triage")
+  EnsureLabelWorkflow("WORKFLOW: Ensure Label")
+  PrepareReleaseWorkflow("WORKFLOW: Prepare release")
+  PreparePostReleaseWorkflow("WORKFLOW: Prepare post-release")
+  Contributor-->ContributionPR
+  Maintainer-->PrepareReleasePR
+  ContributionPR --> TriageWorkflow --> EnsureLabelWorkflow --> Draft
+  PrepareReleasePR --> PrepareReleaseWorkflow --> PreparePostReleasePR
+  PreparePostReleasePR --> PreparePostReleaseWorkflow
+  PrepareReleaseWorkflow <--> Draft
+  PreparePostReleaseWorkflow --> Tag
+  PreparePostReleaseWorkflow -- master? --> Branch
+  PreparePostReleaseWorkflow -- publish --> Draft
+  subgraph "Pull requests"
+    PrepareReleasePR("PR: Prepare release (changelog:skip, release:generate)")
+    PreparePostReleasePR("PR: Prepare post-release")
+    ContributionPR("PR: Contribution (changelog:solidus_core)")
+  end
+  subgraph "Release notes"
+    Draft("Draft")
+  end
+  subgraph "Tags"
+    Tag("Tag")
+  end
+  subgraph "Branches"
+    Branch("Branch")
+  end
+```
