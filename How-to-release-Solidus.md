@@ -64,10 +64,15 @@ From the `master` branch, you can run:
 ​
 ```shell
 gem bump -v 2.9.0
-git commit -am 'Bump version and update Changelog'
 ```
 
+Also, update the app service version in `docker-compose.yml` to `solidus-2.9.0`.
 
+Then, run:
+
+```
+git commit -am 'Bump version and update Changelog'
+```
 
 You can now create a PR with the changes. Once it's merged:
 
@@ -112,7 +117,7 @@ def self.solidus_version
 end
 ```
 
-Also, update the version returned in the `.previous_solidus_minor_version` method to `2.10`.
+Also, update the version returned in the `.previous_solidus_minor_version` method to `2.10`, and the one in `docker-compose.yml` to `2.10.0.dev`.
 ​
 #### Update Solidus version in the docker-compose.yml file
 
