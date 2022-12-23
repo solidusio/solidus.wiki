@@ -101,12 +101,10 @@ flowchart LR
   EnsureLabelWorkflow("🧮 Ensure Label")
   PrepareReleaseWorkflow("🧮 Prepare release")
   PreparePostReleaseWorkflow("🧮 Prepare post-release")
-  Contributor-->ContributionPR
-  Maintainer-->PrepareReleasePR
-  ContributionPR --> TriageWorkflow --> EnsureLabelWorkflow --> Draft
-  PrepareReleasePR --> PrepareReleaseWorkflow --> PreparePostReleasePR
-  PreparePostReleasePR --> PreparePostReleaseWorkflow
+  Contributor-->ContributionPR--> TriageWorkflow --> EnsureLabelWorkflow --> Draft
+  Maintainer-->PrepareReleaseWorkflow-->PrepareReleasePR-->PreparePostReleaseWorkflow
   PrepareReleaseWorkflow <--> Draft
+  PreparePostReleaseWorkflow --> PreparePostReleasePR
   PreparePostReleaseWorkflow --> Tag
   PreparePostReleaseWorkflow -- master? --> Branch
   PreparePostReleaseWorkflow -- publish --> Draft
