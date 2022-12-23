@@ -88,7 +88,7 @@ Most of the automation mentioned above needs information about the active pipeli
 - For the next to-be-released candidate (only used to prepare the after-release chores):
   - For master:
     - It's one minor level higher than the candidate tag when we don't specify that a candidate will be the last minor release (see [how to prepare a release](#preparing-a-release)).
-    - It's one major level higher than the current tag when we specify that a candidate till be the last minor release.
+    - It's one major level higher than the current tag when we specify that a candidate will be the last minor release.
   - For v* branches, it's one patch level higher than the to-be-released tag.
 
 ## Diagram
