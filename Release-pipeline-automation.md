@@ -37,7 +37,7 @@ To prepare a new release from GitHub's UI, navigate to the "Actions" tab and sel
 
 ![screenshot-github com-2022 12 23-05_04_40](https://user-images.githubusercontent.com/52650/209269612-8665ae66-4661-4ec0-a5c1-dcdba49abdf8.png)
 
-After that, click on the "Run workflow" dropdown. It'll prompt you to select the branch from which the release needs to be prepared and whether it is the next-to-last after a major release.
+After that, click on the "Run workflow" dropdown. It'll prompt you to select the branch from which the release needs to be prepared and whether it is the last release after preparing a major.
 
 ![screenshot-github com-2022 12 23-05_14_10](https://user-images.githubusercontent.com/52650/209270172-50da0ad3-6e05-4b7e-a983-b71209882bc8.png)
 
