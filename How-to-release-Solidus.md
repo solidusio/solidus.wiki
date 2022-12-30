@@ -6,7 +6,9 @@ To release a new Major version, we try to respect this simple principle:
 
 For example, v2.11 is identical to v3.0. The only difference is that in v3.0, we removed all of the code deprecated during the v2.x cycle. 
 
-This is not always possible. Some things cannot be easily deprecated. For those exceptions, we just make the change in the major, being as explicit as possible about it in the upgrade instructions.
+This is not always possible. Some things cannot be easily deprecated. For those exceptions, we just make the change in the major, being as explicit as possible about it in the upgrade instructions. 
+
+Please, always check if there are PRs on hold with the label `release:major` before releasing a new major.
 
 **Notice about solidus_frontend until we remove it from the meta-gem**
 
