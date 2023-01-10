@@ -173,6 +173,11 @@ You should now:
 1. Release the API version corresponding to the version just released (`2.9` in the example above);
 2. Create a new version corresponding to the new unreleased version (`2.10` in the example above);
 
+#### Update guides version
+
+At this point we should create a [new version with docusaurus](https://docusaurus.io/docs/versioning) 
+of the guides, pointing the main one to the last version released.
+
 ## Release a new Patch version
 
 Suppose the latest 2.6.x is 2.6.0, and we want to release a new 2.6.1 version.
