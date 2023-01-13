@@ -120,6 +120,8 @@ Also, update the version returned in the `.previous_solidus_minor_version` metho
 ​
 ### Steps outside of the repository
 
+#### Publish detailed upgrade instructions on our guides ([example PR](https://github.com/solidusio/edgeguides/pull/78)).
+
 #### Solidus starter frontend
 
 Create a new matching branch (e.g. v2.9) in [solidus_starter_frontend](https://github.com/solidusio/solidus_starter_frontend).
@@ -152,10 +154,10 @@ solidus/bin/rails-application-template
 ​
 #### Notify the community
 ​
-- Create a blog post for the solidus website (just copying the CHANGELOG is fine).
+- Create a blog post for the solidus website (link to the upgrade instructions on our guides).
 - Create an update on https://opencollective.com/solidus. 
 - Post a Tweet on our SolidusIO account.
-- Create a GitHub Discussion for the new Minor release in the Announcements category (eg. https://github.com/solidusio/solidus/discussions/4161).
+- Create a GitHub Discussion for the new Minor release in the Announcements category (eg. https://github.com/solidusio/solidus/discussions/4161), and add a link to the upgrade instructions on our guides.
 - Notify on Slack in the #general channel.
 - Add the new version to the [list on the repository wiki](https://github.com/solidusio/solidus/wiki).
 
