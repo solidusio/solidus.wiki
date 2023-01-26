@@ -14,6 +14,8 @@ Please, always check if there are PRs on hold with the label `release:major` bef
 
 For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) at the target version before releasing a new version of the core gems.
 
+Before releasing, we also need to bump the solidus_frontend dependency on the [main gemspec file](https://github.com/solidusio/solidus/blob/1c4b1ffbcf08ff6d907bdb2c77699b67a331b4fe/solidus.gemspec#L29).
+
 # Automatic releasing
 
 Take a look at how to [prepare a release](https://github.com/solidusio/solidus/wiki/Release-pipeline-automation#preparing-a-release) by leveraging our automatic release process.
