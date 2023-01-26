@@ -165,7 +165,7 @@ solidus/bin/rails-application-template
 
 #### Post on RubyFlow
 
-For major releases, post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
+Post an update on [RubyFlow](https://rubyflow.com/) to be published on RubyWeekly.
 ​
 #### Update API documentation
 
