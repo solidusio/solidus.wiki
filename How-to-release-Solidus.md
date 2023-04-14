@@ -79,8 +79,12 @@ You can now create a PR with the changes. Once it's merged:
 
 ```shell
 git pull upstream master
-git tag v2.9
 git checkout -b v2.9
+
+# Point the Solidus Installer to the right Starter Frontend version (as done in [#4898](https://github.com/solidusio/solidus/pull/4898)).
+# and create a commit 
+
+git tag v2.9
 git push --follow-tags --set-upstream upstream v2.9
 ```
 
@@ -127,7 +131,6 @@ Also, update the version returned in the `.previous_solidus_minor_version` metho
 #### Solidus starter frontend
 
 - Create a new matching branch (e.g. `v3.3`) in [solidus_starter_frontend](https://github.com/solidusio/solidus_starter_frontend).
-- Point the Solidus Installer to the right Starter Frontend version (as done in [#4898](https://github.com/solidusio/solidus/pull/4898)).
 - In the new Solidus Starter Frontend branch (e.g. `v3.3`), change the [default solidus target branch in the CircleCI Config](https://github.com/solidusio/solidus_starter_frontend/blob/4fd99d229cefbe22e7a3916a6dcb6a0cc6cbd41b/.circleci/config.yml#L96) to point to the newly created branch.
 - Change [Latest Version Nightly build Scheduled Pipeline's trigger](https://app.circleci.com/settings/project/github/solidusio/solidus_starter_frontend/triggers) to point to the newly created branch (e.g. `v3.3`).
 ​
