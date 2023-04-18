@@ -1,3 +1,47 @@
+## Releasing a new version
+
+_Requires permission to both push to the master/main branch and to rubygems._
+
+1. Ensure that the CI is green
+2. Update the version in `lib/solidus_stripe/version.rb`
+3. Commit the changes with the message `Release vX.Y.Z`
+4. Run `bin/rake release` (this will build, create the git tag, and push to both git and rubygems)
+5. [Create the GitHub release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository#creating-a-release) and [auto-generate the changelog](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes)
+
+## Migrating older extensions
+
+1. Ensure all the `CHANGELOG.md` entries are available in the repository GitHub `/releases` page
+2. Once they're all there replace the contents of `CHANGELOG.md` with a link to the `/releases` page
+3. Update the `.gemspec` to reference the `/releases` page as the `:changelog_uri`
+4. Add `require 'bundler/gem_tasks'` in the extension's `Rakefile`
+
+### Example:
+
+_CHANGELOG.md_
+
+```md
+# Changelog
+
+See https://github.com/solidusio/solidus_stripe/releases.
+```
+
+_solidus_stripe.gemspec_
+
+```rb
+  # …
+  spec.metadata['changelog_uri'] = 'https://github.com/solidusio/solidus_stripe/releases'
+  # …
+```
+
+<details>
+<summary>
+<h2>Legacy Instructions using solidus_dev_support and the changelog generator</h2>
+<em></em>
+</summary>
+
+
+
+
 ## Automated release with `solidus_dev_support`
 
 When the extension uses an up-to-date version of [solidus_dev_support](https://github.com/solidusio/solidus_dev_support) you can release the new version by using the following commands (remember to adjust the version number):
@@ -50,3 +94,5 @@ bundle exec github_changelog_generator --user EXTENSION_ORG --project EXTENSION_
 ## Create the Release on GitHub
 
 Create a new release from GitHub (e.g., from https://github.com/solidusio/solidus_auth_devise/releases/new) and copy the contents from the new version section in the Changelog.
+
+</summary>
