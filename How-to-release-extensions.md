@@ -33,9 +33,11 @@ _solidus_stripe.gemspec_
   # …
 ```
 
+---
+
 <details>
 <summary>
-<h2>Legacy Instructions using solidus_dev_support and the changelog generator</h2>
+<h4>Legacy Instructions using solidus_dev_support and the changelog generator</h4>
 <em></em>
 </summary>
 
