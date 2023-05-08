@@ -10,7 +10,7 @@ _Requires permission to both push to the master/main branch and to rubygems._
 
 ## Migrating older extensions
 
-1. Ensure all the `CHANGELOG.md` entries are available in the repository GitHub `/releases` page
+1. Ensure all the `CHANGELOG.md` entries are available in the repository GitHub `/releases` page or move the CHANGELOG content in a file called `OLD_CHANGELOG.md` with `mv CHANGELOG.md OLD_CHANGELOG.md && touch CHANGELOG.md`
 2. Once they're all there replace the contents of `CHANGELOG.md` with a link to the `/releases` page
 3. Update the `.gemspec` to reference the `/releases` page as the `:changelog_uri`
 4. Add `require 'bundler/gem_tasks'` in the extension's `Rakefile`
@@ -22,7 +22,7 @@ _CHANGELOG.md_
 ```md
 # Changelog
 
-See https://github.com/solidusio/solidus_stripe/releases.
+See https://github.com/solidusio/solidus_stripe/releases or [OLD_CHANGELOG.md](OLD_CHANGELOG.md) for older versions.
 ```
 
 _solidus_stripe.gemspec_
