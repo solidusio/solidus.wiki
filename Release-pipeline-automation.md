@@ -69,7 +69,7 @@ Once a PR [preparing a release](#preparing-a-release) is merged, a new PR is cre
 
 - Bumping version to the next candidate `.dev` one.
 - Publishing the release draft and tagging the last commit accordingly.
-- Creating a new v* branch for releases on master (minor and major releases).
+- Creating a new v* branch and bumping to the next patch development version for releases on master (minor and major releases).
 
 That's coordinated thanks to the ["Prepare post-release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_post_release.yml) workflow.
 
