@@ -1,21 +1,24 @@
 # Decision Log and Development Notes for SolidusAdmin
 
-*This page will keep track of decisions and considerations developed while working on solidus admin. This is not intended as formal documentation but rather as a way to come back and understand why a direction was taken.*
+*This page will keep track of decisions and considerations developed while working on Solidus admin. This is not intended as formal documentation but rather as a way to come back and understand why a direction was taken.*
 
-## 2016-03-15
+## 2023-06-08
 
 ### What kind of extensibility do we want to support?
 
 #### General Considerations:
-- We don't want to end up with "Deface"-like monkeypatching of templates
-- We still want to give maximum flexibility
-- We want to allow customizing a helper method without having to override the whole component
+- We don't want to end up with "Deface"-like monkey-patching of templates. [todo, why]
+- We still want to give maximum flexibility [todo: revisit and explain what that means in our context]
+- We want to allow customizing view logic methods without having to override the whole component
+- We want to allow customizing the template without having to touch the view logic of a component
 - We want an external API for the component registry in which using DRY.rb or not is an implementation detail
 - We need to keep extensibility as the base of our design, and not an afterthought
+- No versioning of components, hard to maintain
+- Components as a black box
 
 #### Proposals for helper methods:
-- Allow overriding a helper method on an existing component by inheriting from it
-- Keep extensible helper methods in a separate module, and include it in the components
+- Allow overriding a helper method on an existing component by inheriting from the component
+- Keep extensible helper methods in a separate module, and include the module in the components
 
 #### Extensibility approaches:
 - Attempt to strictly control what can be extended, and how (e.g. have preferences for controlling TailwindCSS and import-maps)
@@ -32,3 +35,4 @@
 
 - Start this wiki-page to keep track of decisions and considerations
 - Use markdown documents (similarly to RFCs or Readme-driven-development) to better convey the intent and the reasoning behind a proposal
+- When we will face this kind of problem, it's ok to regroup and try to apply the guiding principle together. 
