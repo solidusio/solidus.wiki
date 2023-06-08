@@ -7,8 +7,8 @@
 ### What kind of extensibility do we want to support?
 
 #### General Considerations:
-- We don't want to end up with "Deface"-like monkey-patching of templates. [todo, why]
-- We still want to give maximum flexibility [todo: revisit and explain what that means in our context]
+- We don't want to end up with "Deface"-like monkey-patching of templates: it's hard to understand where the rendered HTML is coming from if you have a lot of deface overrides changing the same partial. 
+- We still want to give the maximum flexibility possible. 
 - We want to allow customizing view logic methods without having to override the whole component
 - We want to allow customizing the template without having to touch the view logic of a component
 - We want an external API for the component registry in which using DRY.rb or not is an implementation detail
