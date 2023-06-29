@@ -2,6 +2,7 @@
 
 All releases including patches can be found on the [releases page](https://github.com/solidusio/solidus/releases)
 
+* [v4.1.0](https://github.com/solidusio/solidus/releases/tag/v4.1.0)
 * [v4.0.0](https://github.com/solidusio/solidus/releases/tag/v4.0.0)
 * [v3.4.0](https://github.com/solidusio/solidus/releases/tag/v3.4.0)
 * [v3.3.0](https://github.com/solidusio/solidus/releases/tag/v3.3.0)
