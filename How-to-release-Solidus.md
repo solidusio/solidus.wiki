@@ -10,11 +10,11 @@ This is not always possible. Some things cannot be easily deprecated. For those 
 
 Please, always check if there are PRs on hold with the label `release:major` before releasing a new major.
 
-**Notice about solidus_frontend until we remove it from the meta-gem**
+**Notice about `solidus_frontend` removal from the meta-gem**
 
-For Solidus 3.2+, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) at the target version before releasing a new version of the core gems.
+For Solidus `~> 3.2`, please remember to bump [solidus_frontend](https://github.com/solidusio/solidus_frontend) at the target version before releasing a new version of the core gems.
 
-Before releasing, we also need to bump the solidus_frontend dependency on the [main gemspec file](https://github.com/solidusio/solidus/blob/1c4b1ffbcf08ff6d907bdb2c77699b67a331b4fe/solidus.gemspec#L29).
+Before releasing, we also need to bump the `solidus_frontend` dependency on the [main `.gemspec` file](https://github.com/solidusio/solidus/blob/1c4b1ffbcf08ff6d907bdb2c77699b67a331b4fe/solidus.gemspec#L29).
 
 # Automatic releasing
 
