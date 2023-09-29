@@ -1,8 +1,7 @@
 The Solidus repository at [`solidusio/solidus`](https://github.com/solidusio/solidus) relies on a series of automation to streamline the processes related to delivering new versions.
 
----
-> **Most of the integrations are controlled by labels on Pull Requests. For this reason, we need to be very careful before renaming or deleting them.**
----
+
+**⚠️ WARNING: Most of the integrations are controlled by labels on Pull Requests. For this reason, we need to be very careful before renaming or deleting them.**
 
 ## Triaging
 
@@ -25,13 +24,22 @@ Whenever a PR is merged, their [changelog labels](#triaging) are used to add a n
 
 That's done by the ["Update Release Draft on GitHub"](https://github.com/solidusio/solidus/blob/master/.github/workflows/update_release_draft.yml) workflow.
 
----
-> **As the release notes are automatically generated, we must avoid manually updating them.**
----
+**⚠️ As the release notes are automatically generated, we must avoid manually updating them.**
 
 ## Preparing a release
 
-When the time comes to release a new Solidus version, we can manually dispatch the ["Prepare release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_release.yml) workflow. As the [GitHub documentation](https://docs.github.com/en/actions/managing-workflow-runs/manually-running-a-workflow) explains, there're different ways of doing that.
+1. [For minor releases only] create a branch in `solidus_starter_frontend` corresponding to the support branch name (e.g. for `v1.2.3` the branch is named `v1.2`)
+2. Dispatch the ["Prepare release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_release.yml) workflow ([see below](#dispatching-the-prepare-release-workflow) for detailed instructions)
+3. A new PR for the picked branch will be ready with the following:
+    - References to the current Solidus version bumped to the release candidate one
+    - Updated Changelog with the contents of the corresponding [release notes](#release-notes-drafting)
+    - The PR contains the `release:generate` label (also `release:generate-last_minor` if marked as such)
+    - The labels will be used to perform the [after-release chores](#performing-after-release-chores)
+4. Manually publish the gems on rubygems through the `gem release` command provided by the [`gem-release`](https://github.com/svenfuchs/gem-release) gem (this step is not automated because it requires 2FA for better security)
+
+### Dispatching the `Prepare release` workflow
+
+When the time comes to release a new Solidus version, we can manually dispatch the ["Prepare release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_release.yml) workflow (for alternative ways of dispatching see the [GitHub documentation](https://docs.github.com/en/actions/managing-workflow-runs/manually-running-a-workflow)).
 
 To prepare a new release from GitHub's UI, navigate to the "Actions" tab and select the "Prepare release" item.
 
@@ -53,15 +61,6 @@ gh workflow run prepare_release.yml -F last_minor=true
 # Prepare a release for v3.2
 gh workflow run prepare_release.yml --ref v3.2
 ```
-
-Once the automation is run, a new PR for the picked branch will be ready with the following:
-
-- References to the current Solidus version bumped to the release candidate one.
-- Updated Changelog with the contents of the corresponding [release notes](#release-notes-drafting).
-
-The created PR will contain the `release:generate` label and the `release:generate-last_minor` one in case the corresponding checkbox has been checked. Those labels will be used to perform the [after-release chores](#performing-after-release-chores).
-
-It's worth noting that the release to RubyGems is not covered, so security is not compromised. That step still needs to be manually done through the `gem release` command provided by the [`gem-release`](https://github.com/svenfuchs/gem-release) gem.
 
 ## Performing after-release chores
 
@@ -95,8 +94,8 @@ Most of the automation mentioned above needs information about the active pipeli
 
 ```mermaid
 flowchart LR
-  Contributor("🧕")
-  Maintainer("🤓")
+  Contributor("⌨️")
+  Maintainer("🧹")
   TriageWorkflow("🧮 Triage")
   EnsureLabelWorkflow("🧮 Ensure Label")
   PrepareReleaseWorkflow("🧮 Prepare release")
