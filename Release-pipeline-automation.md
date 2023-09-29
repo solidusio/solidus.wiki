@@ -28,14 +28,15 @@ That's done by the ["Update Release Draft on GitHub"](https://github.com/solidus
 
 ## Preparing a release
 
-1. [For minor releases only] create a branch in `solidus_starter_frontend` corresponding to the support branch name (e.g. for `v1.2.3` the branch is named `v1.2`)
-2. Dispatch the ["Prepare release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_release.yml) workflow ([see below](#dispatching-the-prepare-release-workflow) for detailed instructions)
-3. A new PR for the picked branch will be ready with the following:
+1. [For minor releases only] Create a branch in `solidus_starter_frontend` corresponding to the support branch name (e.g. for `v1.2.3` the branch is named `v1.2`)
+2. [For minor releases only] In the new branch, update the `.circleci/config.yml` to point to the support branch name for the CI, as shown in [this example commit](https://github.com/solidusio/solidus_starter_frontend/commit/bfdb692a4bf71b27b9f3068ad06f97b76f6031bf)
+3. Dispatch the ["Prepare release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_release.yml) workflow ([see below](#dispatching-the-prepare-release-workflow) for detailed instructions)
+4. A new PR for the picked branch will be ready with the following:
     - References to the current Solidus version bumped to the release candidate one
     - Updated Changelog with the contents of the corresponding [release notes](#release-notes-drafting)
     - The PR contains the `release:generate` label (also `release:generate-last_minor` if marked as such)
     - The labels will be used to perform the [after-release chores](#performing-after-release-chores)
-4. Manually publish the gems on rubygems through the `gem release` command provided by the [`gem-release`](https://github.com/svenfuchs/gem-release) gem (this step is not automated because it requires 2FA for better security)
+5. Manually publish the gems on rubygems through the `gem release` command provided by the [`gem-release`](https://github.com/svenfuchs/gem-release) gem (this step is not automated because it requires 2FA for better security)
 
 ### Dispatching the `Prepare release` workflow
 
