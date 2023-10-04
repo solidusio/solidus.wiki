@@ -28,8 +28,8 @@ That's done by the ["Update Release Draft on GitHub"](https://github.com/solidus
 
 ## Preparing a release
 
-1. [For minor releases only] Create a branch in `solidus_starter_frontend` corresponding to the support branch name (e.g. for `v1.2.3` the branch is named `v1.2`)
-2. [For minor releases only] In the new branch, update the `.circleci/config.yml` to point to the support branch name for the CI, as shown in [this example commit](https://github.com/solidusio/solidus_starter_frontend/commit/bfdb692a4bf71b27b9f3068ad06f97b76f6031bf)
+1. [For major+minor releases] Create a branch in `solidus_starter_frontend` corresponding to the support branch name (e.g. for `v1.2.3` the branch is named `v1.2`)
+2. [For major+minor releases] In the new branch, update the `.circleci/config.yml` to point to the support branch name for the CI, as shown in [this example commit](https://github.com/solidusio/solidus_starter_frontend/commit/bfdb692a4bf71b27b9f3068ad06f97b76f6031bf)
 3. Dispatch the ["Prepare release"](https://github.com/solidusio/solidus/blob/master/.github/workflows/prepare_release.yml) workflow ([see below](#dispatching-the-prepare-release-workflow) for detailed instructions)
 4. A new PR for the picked branch will be ready with the following:
     - References to the current Solidus version bumped to the release candidate one
