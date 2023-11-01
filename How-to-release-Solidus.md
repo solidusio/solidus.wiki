@@ -4,7 +4,7 @@
 2. Run the [prepare release workflow](https://github.com/solidusio/solidus/actions/workflows/prepare_release.yml) selecting the maintenance branch of the relevant minor (e.g. to release `v1.2.3` you need to select the `v1.2` branch)
 3. Check and merge the automatically generated PR updating the version numbers and the changelog
 4. Checkout and update the relevant maintenance branch (e.g. `git checkout v1.2; git reset --hard origin/v1.2`) *)
-5. Build and release the gems to RubyGems `bundle exec release` (you'll be asked for 2FA for each of the gems)
+5. Build and release the gems to RubyGems `bundle exec rake release` (you'll be asked for 2FA for each of the gems)
 
 _See also [this section](https://github.com/solidusio/solidus/wiki/Release-pipeline-automation#preparing-a-release) for more details on the *prepare release workflow*._
 
