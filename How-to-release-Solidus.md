@@ -1,6 +1,6 @@
 # Releasing a patch
 
-1. Check the changelog draft (this is kept up to date with workflow automations)
+1. Check [the release draft](https://github.com/solidusio/solidus/releases) (this is kept up to date with workflow automations)
 2. Run the [prepare release workflow](https://github.com/solidusio/solidus/actions/workflows/prepare_release.yml) selecting the maintenance branch of the relevant minor (e.g. to release `v1.2.3` you need to select the `v1.2` branch)
 3. Check and merge the automatically generated PR updating the version numbers and the changelog
 4. Checkout and update the relevant maintenance branch (e.g. `git checkout v1.2; git reset --hard origin/v1.2`) *)
